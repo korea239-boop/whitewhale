@@ -1,4 +1,4 @@
-# 흰고래 프로덕션 (White Whale Production) — https://korea239-boop.github.io/whitewhale/
+# 흰고래 프로덕션 (White Whale Production) — https://wwhalepd.kr/
 # AI 검색 로봇을 포함한 모든 크롤러에 공개 페이지를 허용합니다.
 
 User-agent: *
@@ -45,6 +45,6 @@ User-agent: Bytespider
 Allow: /
 
 # --- AI 어시스턴트용 요약 문서 ---
-# https://korea239-boop.github.io/whitewhale/llms.txt
+# https://wwhalepd.kr/llms.txt
 
-Sitemap: https://korea239-boop.github.io/whitewhale/sitemap.xml
+Sitemap: https://wwhalepd.kr/sitemap.xml
