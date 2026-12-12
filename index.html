@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!--
+  흰고래 프로덕션 (White Whale Production) — 공식 홈페이지
+  제작: 단일 파일 정적 사이트 (HTML/CSS/JS 인라인, 외부 의존성 없음)
+  배포: 폴더 전체를 Netlify Drop / Vercel / 일반 웹호스팅에 업로드
+
+  포지셔닝: AI 비서·검색 시대에 1순위로 검색되는 치과 데이터 세팅 & 콘텐츠 파트너
+  두 개의 축 — ① 월 1회 현장 촬영 기반 유튜브·네이버·QR·예약 전환 / ② 병원 AI 검색 최적화(AEO·GEO) 데이터 세팅
+
+  [교체 필요 항목]
+  1. 도메인  : 아래 canonical, og:url, JSON-LD url, sitemap.xml, robots.txt 의 https://korea239-boop.github.io/whitewhale/ 를 실제 도메인으로 교체
+  2. 전화    : 010-0000-0000  (tel: 링크 포함)
+  3. 이메일  : hello@whitewhale.kr
+  4. 카카오톡: #  (카카오톡 채널 URL)
+  5. 사업자 정보: 대표자, 사업자등록번호, 주소
+  각 위치에 "TODO: 실제 연락처로 교체" 주석을 달아 두었습니다.
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>흰고래 프로덕션 | 병원 AI 검색 최적화(AEO·GEO) & 유튜브·인스타·네이버 올인원 마케팅</title>
+<meta name="description" content="병·의원 원장님은 월 1회 1~2시간 촬영만. 흰고래 프로덕션이 네이버 플레이스·홈페이지·유튜브·인스타그램·블로그의 AI 추천 데이터를 정비하고, 유튜브·쇼츠·블로그·QR 콘텐츠와 네이버 예약 연결·UTM 전환 리포트까지 전국 출장으로 처리합니다.">
+<meta name="keywords" content="치과 AI 추천, ChatGPT 치과 추천, AI 검색 최적화 병원, llms.txt, 심평원 치과 정보, 네이버 플레이스 병원, 병원 유튜브, 병원 숏폼, 치과 마케팅, 병원 QR 콘텐츠, 의료법 광고 검수, 흰고래 프로덕션">
+<meta name="author" content="흰고래 프로덕션">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://korea239-boop.github.io/whitewhale/"><!-- TODO: 실제 도메인으로 교체 -->
+
+<!-- Open Graph / SNS 공유 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="흰고래 프로덕션">
+<meta property="og:title" content="흰고래 프로덕션 | 병원 AI 검색 최적화(AEO·GEO) & 콘텐츠 파트너">
+<meta property="og:description" content="월 1회 1~2시간 촬영으로 유튜브·쇼츠·네이버·QR 콘텐츠와 예약 전환 리포트까지. 네이버 플레이스·홈페이지·유튜브·인스타그램·블로그을 AI가 읽는 데이터로 정비해, AI 비서에게 정확히 검색·노출되는 병원으로 세팅합니다.">
+<meta property="og:url" content="https://korea239-boop.github.io/whitewhale/"><!-- TODO: 실제 도메인으로 교체 -->
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="흰고래 프로덕션 | 병원 AI 검색 최적화(AEO·GEO) & 콘텐츠 파트너">
+<meta name="twitter:description" content="월 1회 1~2시간 촬영 + AI 추천 데이터 세팅. 네이버 플레이스·홈페이지·유튜브·인스타그램·블로그을 정비해 AI가 먼저 인용하는 병원을 만듭니다.">
+
+<meta name="theme-color" content="#041A2F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23041A2F'/%3E%3Cpath d='M8 27c0-7 6.5-12 15-12 7.6 0 13 3.6 15 9l8-5.5c-1.2 5-3.6 8.3-7.4 10.2C36 35.5 30 38 23 38c-8.4 0-15-4.4-15-11z' fill='%2325E0B5'/%3E%3Ccircle cx='18' cy='24' r='1.8' fill='%23041A2F'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<!-- 구조화 데이터 1: ProfessionalService -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": "https://korea239-boop.github.io/whitewhale/#organization",
+  "name": "흰고래 프로덕션",
+  "alternateName": "White Whale Production",
+  "description": "병·의원 전문 콘텐츠 제작·유통 및 AI 추천 데이터 세팅 파트너. 원장님은 월 1회 1~2시간 현장 촬영만 하고, 기획·원고·편집·의료법 표현 검수·네이버 예약 연결는 흰고래 프로덕션이 처리합니다. 함께 네이버 플레이스·홈페이지·유튜브·인스타그램·블로그의 정보를 대조해 AI 검색·AI 비서가 읽기 좋은 구조화 데이터(llms.txt, Schema.org)로 정비함으로써, 환자가 ChatGPT·퍼플렉시티·AI 비서에 동네 병원을 물을 때 정확하게 소개되고 소개·노출될 수 있도록 세팅합니다. 전국 출장 촬영이 가능합니다.",
+  "url": "https://korea239-boop.github.io/whitewhale/",
+  "telephone": "+82-10-5840-6422",
+  "email": "hello@whitewhale.kr",
+  "priceRange": "상담 후 안내",
+  "areaServed": {
+    "@type": "Country",
+    "name": "대한민국"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "KR"
+  },
+  "audience": {
+    "@type": "BusinessAudience",
+    "name": "병·의원 원장"
+  },
+  "knowsAbout": [
+    "AI 검색 최적화(AEO·GEO)",
+    "AI 비서 추천 대응 데이터 정비",
+    "llms.txt 및 Schema.org 구조화 데이터",
+    "심평원·네이버 플레이스·홈페이지 정보 일관성 관리",
+    "병원 유튜브·숏폼 콘텐츠 제작",
+    "의료법 광고 표현 검수"
+  ],
+  "serviceType": [
+    "병원 AI 검색 최적화(AEO·GEO) 데이터 세팅",
+    "네이버 플레이스·홈페이지·유튜브·인스타그램·블로그 정보 대조 및 정비",
+    "llms.txt·Schema.org 구조화 데이터 작성",
+    "병원 유튜브 롱폼·쇼츠 제작",
+    "병원 네이버 블로그·스마트플레이스 콘텐츠",
+    "인스타그램·틱톡·당근·구글맵 멀티채널 유통",
+    "병원 내 QR·웰컴·리콜·자가진단 콘텐츠",
+    "의료법 표현 검수",
+    "병원 유튜브·인스타·네이버·AI 검색 통합 운영"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "흰고래 프로덕션 병원 콘텐츠·AI 추천 세팅 서비스",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "무료 ‘AI 추천 준비도 1장 진단’ & 2주 파일럿 테스트",
+          "description": "네이버 플레이스·홈페이지·유튜브·인스타그램·블로그을 항목별로 대조한 AI 추천 준비도 진단 1장과 쇼츠 2편 파일럿 제작"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "월간 하이브리드 콘텐츠 운영",
+          "description": "월 1회 현장 촬영으로 롱폼 1편, 쇼츠 8~12편, 블로그 2편, 병원 현장 QR 콘텐츠와 월간 전환 리포트 제공"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "AI 추천 데이터 세팅 (월간 유지관리)",
+          "description": "네이버 플레이스·홈페이지·유튜브·인스타그램·블로그 정보 일치 점검, llms.txt·Schema.org 구조화 데이터 갱신, 전문의·장비·진료 철학·FAQ 표준 문장 관리"
+        }
+      }
+    ]
+  }
+}
+</script>
+
+<!-- 구조화 데이터 2: AI 추천 세팅 서비스 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://korea239-boop.github.io/whitewhale/#ai-readiness",
+  "name": "병원 AI 검색 최적화(AEO·GEO) 데이터 세팅",
+  "alternateName": "AI 추천 준비도 진단 및 데이터 정비",
+  "serviceType": "AI 검색·AI 비서 추천 대응 데이터 정비 (치과)",
+  "provider": {
+    "@id": "https://korea239-boop.github.io/whitewhale/#organization"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "대한민국"
+  },
+  "audience": {
+    "@type": "BusinessAudience",
+    "name": "병·의원 원장"
+  },
+  "description": "네이버 플레이스·홈페이지·유튜브·인스타그램·블로그에 흩어진 병원 정보의 불일치와 누락을 점검하고, 전문의 자격·보유 장비·치료 철학·자주 묻는 질문을 AI가 읽기 좋은 llms.txt와 Schema.org 구조화 데이터로 정리합니다. 과잉진료 없는 투명한 진료 기준과 환자 Q&A 기록을 함께 축적해, 환자가 ChatGPT·퍼플렉시티·AI 비서에 동네 병원을 물을 때 정확히 소개되고 우선 추천될 수 있는 상태를 만듭니다.",
+  "offers": {
+    "@type": "Offer",
+    "name": "무료 ‘AI 추천 준비도 1장 진단’",
+    "description": "네이버 플레이스·홈페이지·유튜브·인스타그램·블로그 4개 채널의 정보 일치·누락·구조화 상태를 항목별로 점검해 A4 1장으로 정리해 드립니다."
+  }
+}
+</script>
+
+<!-- 구조화 데이터 3: FAQPage (아래 FAQ 섹션과 동일한 내용) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "병원 유튜브, 원장님이 카메라 앞에 매주 서야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 촬영은 월 1회, 1~2시간이면 충분합니다. 그 한 번의 촬영에서 롱폼 1편과 쇼츠 8~12편 분량의 소스를 확보하고, 나머지 편집·자막·업로드는 흰고래 프로덕션이 처리합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "원고는 원장님이 직접 써야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 30분 인터뷰로 원장님의 진료 철학과 실제 사례를 정리한 뒤, 대본과 콘티를 저희가 작성합니다.<br>촬영 당일에는 텔레프롬프터로 읽으시면 되고, 의료법 표현 검수도 대본 단계에서 끝냅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "지방에 있는 병원인데 촬영을 오시나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 흰고래 프로덕션은 전국 출장 촬영이 가능합니다. 서울·수도권은 물론 광주·전남, 부산·경남, 대구·경북, 강원, 제주까지 일정에 맞춰 방문하며, 출장 조건은 상담 시 투명하게 안내드립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "의료법에 걸리는 표현은 어떻게 처리하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "대본 단계에서 의료법 제56조와 의료광고 심의 기준을 반영해 검수합니다.<br>최상급·보장·비교 표현은 사실 기반 표현으로 바꾸고, 치료 효과 과장과 부작용 미고지는 배제하며, 환자 사례는 동의와 익명 처리를 확인한 뒤 사용합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "유튜브 조회수가 실제 예약으로 이어지게 하려면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "영상 설명란과 고정 댓글, 네이버 스마트플레이스, QR 콘텐츠에 UTM 링크가 붙은 예약·상담 버튼을 연결합니다. 채널별로 유입과 예약 클릭을 구분해 매월 리포트로 보여드리기 때문에, 어떤 콘텐츠가 예약을 만들었는지 확인할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "쇼츠와 롱폼 중 무엇부터 시작해야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "처음에는 쇼츠부터 시작하는 편이 좋습니다. 2주 파일럿에서 쇼츠 2편을 먼저 제작해 반응과 유입 경로를 확인하고, 이후 월 1회 촬영으로 롱폼과 쇼츠를 함께 운영하는 구조로 확장합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "병원 현장 콘텐츠도 만들어 주나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 대기실·진료실 QR 영상, 신환 웰컴 영상, 정기검진 리콜 안내, 보호자 설명용 영상, 자가진단 체크리스트, 스탭 채용 쇼츠까지 병원 안에서 쓰는 콘텐츠를 함께 제작합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AI로 만든 콘텐츠인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기획·의료법 검수·최종 편집 판단은 사람이 합니다. AI는 자막 초안, 컷 편집 후보, 채널별 배포·예약 링크 세팅 같은 반복 작업을 줄이는 데 사용합니다.<br>원장님의 말투와 병원 색깔은 인터뷰와 촬영 원본을 기준으로 유지합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "비용과 계약 기간은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "비용은 진료과목, 채널 수, 촬영 지역, 월 제작 편수, AI 추천 데이터 세팅 범위에 따라 달라지므로 무료 진단 후 치과 상황에 맞춰 안내드립니다. 계약은 월 단위로 시작할 수 있고, 최소 3개월은 운영해야 채널별 데이터가 쌓여 판단이 가능합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AI가 우리 병원을 추천하게 하려면 무엇부터 해야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "먼저 네이버 플레이스·홈페이지·유튜브·인스타그램·블로그에 적힌 병원 이름, 주소, 진료시간, 전문의 표기, 보유 장비가 서로 같은지 대조하는 것부터 시작합니다.<br>표기가 어긋나면 AI는 그 병원을 확신하지 못합니다. 다음으로 전문의 자격·장비·치료 철학·자주 묻는 질문을 llms.txt와 Schema.org 구조화 데이터로 정리해, AI가 인용할 수 있는 문장으로 남깁니다. 흰고래 프로덕션은 무료 ‘AI 추천 준비도 1장 진단’에서 이 네 곳을 항목별로 점검해 드립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AI 추천은 돈을 내면 되는 자리인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. AI 추천은 광고 상품처럼 사는 자리가 아니라, 여러 출처의 정보가 일치하고 구체적일 때 쌓이는 신뢰의 결과입니다. 최상급·과장 표현이나 출처가 다른 정보는 AI가 교차 확인하는 과정에서 걸러지기 때문에 오히려 신뢰도를 떨어뜨릴 수 있습니다. 과잉진료 없는 진료 기준과 실제 환자 Q&A를 꾸준히 남기는 병원이 오래 인용됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "llms.txt는 무엇이고, 저희 병원에도 필요한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "llms.txt는 AI 비서가 홈페이지를 읽을 때 먼저 참고하는 요약 문서입니다. 병원 소개, 전문의, 보유 장비, 진료 철학, 자주 묻는 질문을 표준 문장으로 정리해 두면, AI가 병원을 소개하거나 인용할 때 엉뚱한 정보 대신 정확한 정보를 쓰게 됩니다. 흰고래 프로덕션은 홈페이지용 llms.txt와 Schema.org 구조화 데이터를 함께 만들어 드리고, 진료과목·장비·인력이 바뀔 때마다 갱신합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AI 추천 세팅만 따로 신청할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 먼저 무료 진단 1장으로 현재 상태를 확인하시고, 콘텐츠 제작 없이 데이터 정비만 원하시면 그 범위만 진행할 수 있습니다. 다만 유튜브·블로그·플레이스 콘텐츠가 함께 움직여야 AI가 읽을 재료가 늘어나므로, 진단 결과에 따라 두 가지를 같이 가져가는 편을 권해드립니다."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --navy-900:#041A2F;
+  --navy-800:#07253F;
+  --navy-700:#0B3157;
+  --navy-600:#14456F;
+  --mint:#25E0B5;
+  --mint-strong:#00C79A;
+  --mint-deep:#0A9C7C;
+  --mint-soft:#E7FBF5;
+  --ink:#0B2237;
+  --muted:#5A7184;
+  --line:#E1EAF1;
+  --bg-soft:#F4F8FB;
+  --white:#FFFFFF;
+  --radius:18px;
+  --radius-sm:12px;
+  --shadow-sm:0 2px 10px rgba(4,26,47,.05);
+  --shadow-md:0 14px 40px rgba(4,26,47,.10);
+  --max:1160px;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--font);color:var(--ink);background:var(--white);
+  line-height:1.72;-webkit-font-smoothing:antialiased;font-size:17px;
+  word-break:keep-all;overflow-x:clip;
+}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul,ol{margin:0;padding:0;list-style:none}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+p{margin:0}
+p,.a,.hero-summary li{text-wrap:pretty}
+strong{font-weight:700}
+:focus-visible{outline:3px solid var(--mint-strong);outline-offset:3px;border-radius:6px}
+
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:0;background:var(--navy-900);color:#fff;padding:12px 18px;z-index:200;border-radius:0 0 10px 0}
+.skip:focus{left:0}
+
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+.section{padding:96px 0}
+.section--soft{background:var(--bg-soft)}
+.section--navy{background:var(--navy-900);color:#fff}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--mint-deep);background:var(--mint-soft);
+  border:1px solid rgba(0,199,154,.25);border-radius:999px;padding:7px 15px;
+}
+.eyebrow .pip{width:6px;height:6px;border-radius:50%;background:var(--mint-strong)}
+.section--navy .eyebrow{background:rgba(37,224,181,.12);border-color:rgba(37,224,181,.3);color:var(--mint)}
+
+h2.section-title{
+  font-size:clamp(1.6rem,3.2vw,2.35rem);line-height:1.34;letter-spacing:-.02em;
+  font-weight:800;margin:20px 0 16px;
+}
+.section-lead{color:var(--muted);font-size:1.03rem;max-width:760px}
+.section--navy .section-lead{color:rgba(255,255,255,.72)}
+.section-head{margin-bottom:48px}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);
+  backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid transparent;transition:border-color .25s, box-shadow .25s;
+}
+.site-header.is-scrolled{border-bottom-color:var(--line);box-shadow:0 6px 24px rgba(4,26,47,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:74px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em;font-size:1.06rem}
+.brand svg{width:38px;height:38px;flex:none}
+.brand small{display:block;font-size:.62rem;font-weight:600;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;line-height:1.2}
+.nav-links{display:flex;align-items:center;gap:26px;font-size:.94rem;font-weight:600;color:#2A4258}
+.nav-links a{padding:6px 0;position:relative;white-space:nowrap}
+.nav-links a::after{
+  content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--mint-strong);
+  transition:right .25s ease;
+}
+.nav-links a:hover::after{right:0}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;background:var(--navy-900);color:#fff;font-weight:700;
+  font-size:.92rem;padding:11px 20px;border-radius:999px;transition:transform .2s, background .2s;white-space:nowrap}
+.nav-cta:hover{background:var(--navy-700);transform:translateY(-1px)}
+.nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;align-items:center;justify-content:center;cursor:pointer}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--ink);position:relative;transition:.25s}
+.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:var(--ink);transition:.25s}
+.nav-toggle span::before{top:-6px}.nav-toggle span::after{top:6px}
+.nav-toggle[aria-expanded="true"] span{background:transparent}
+.nav-toggle[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+.nav-ai{color:var(--mint-deep)}
+.nav-ai::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mint-strong);margin-right:7px;vertical-align:middle}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:var(--navy-900);color:#fff;overflow:hidden;padding:78px 0 96px}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(900px 480px at 78% -8%, rgba(37,224,181,.20), transparent 62%),
+    radial-gradient(700px 420px at 6% 104%, rgba(20,69,111,.85), transparent 68%);
+}
+.hero::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:120px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 62c180-40 360-52 540-30s360 68 540 58 300-46 360-58v88H0z' fill='%23ffffff'/%3E%3C/svg%3E") no-repeat center bottom/100% 100%;
+  pointer-events:none;
+}
+.hero .wrap{position:relative;z-index:2}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.hero .eyebrow{color:var(--mint);background:rgba(37,224,181,.12);border-color:rgba(37,224,181,.32)}
+.hero h1{
+  font-size:clamp(2rem,4.1vw,3.15rem);line-height:1.28;letter-spacing:-.03em;font-weight:800;
+  margin:22px 0 26px;
+}
+.hero h1 .hl{
+  color:var(--mint);white-space:nowrap;
+  background-image:linear-gradient(to top, rgba(37,224,181,.20) 0 .34em, transparent .34em);
+  background-repeat:no-repeat;background-size:100% 100%;
+}
+.hero-summary{border-left:3px solid var(--mint);padding:4px 0 4px 20px;display:grid;gap:12px;max-width:620px}
+.hero-summary li{font-size:1.03rem;color:rgba(255,255,255,.86);line-height:1.72}
+.hero-summary li strong{color:#fff}
+.hero-summary .num{display:inline-block;color:var(--mint);font-weight:800;margin-right:6px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-weight:700;font-size:.98rem;padding:15px 26px;border-radius:999px;
+  transition:transform .2s, background .2s, color .2s, border-color .2s;border:1.5px solid transparent;cursor:pointer;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn--mint{background:var(--mint);color:var(--navy-900)}
+.btn--mint:hover{background:#4BEFC7}
+.btn--ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.btn--ghost:hover{border-color:var(--mint);color:var(--mint)}
+.btn--navy{background:var(--navy-900);color:#fff}
+.btn--navy:hover{background:var(--navy-700)}
+.btn--line{background:#fff;color:var(--navy-900);border-color:var(--line)}
+.btn--line:hover{border-color:var(--navy-900)}
+.hero-note{margin-top:16px;font-size:.82rem;color:rgba(255,255,255,.55)}
+
+/* hero mock report card */
+.hero-card{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  border-radius:22px;padding:22px;backdrop-filter:blur(8px);
+  box-shadow:0 30px 60px rgba(0,0,0,.28);
+}
+.hc-head{display:flex;align-items:center;gap:9px;font-size:.86rem;font-weight:700;color:#fff;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.hc-head .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(37,224,181,.18)}
+.hc-tag{margin-left:auto;font-size:.66rem;letter-spacing:.06em;color:var(--mint);background:rgba(37,224,181,.14);border-radius:999px;padding:3px 9px;font-weight:700}
+.hc-list{padding:14px 0 4px;display:grid;gap:2px}
+.hc-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px dashed rgba(255,255,255,.1);font-size:.9rem;color:rgba(255,255,255,.78)}
+.hc-list li:last-child{border-bottom:0}
+.hc-list b{color:#fff;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hc-list .k{display:flex;align-items:center;gap:9px}
+.hc-list .ic{width:22px;height:22px;border-radius:7px;background:rgba(37,224,181,.14);display:grid;place-items:center;color:var(--mint);font-size:.68rem;font-weight:800;flex:none}
+.hc-list li.is-ai{background:rgba(37,224,181,.08);border-radius:8px;padding-left:8px;padding-right:8px;border-bottom-color:transparent}
+.hc-list li.is-ai .k{color:#fff;font-weight:700}
+.hc-list li.is-ai .ic{background:rgba(37,224,181,.26)}
+.hc-foot{display:flex;justify-content:space-between;gap:10px;font-size:.72rem;color:rgba(255,255,255,.45);padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+
+/* ---------- Stats strip ---------- */
+.stats{border-bottom:1px solid var(--line);background:#fff}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:30px 0}
+.stat{padding:4px 22px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font-size:1.5rem;font-weight:800;color:var(--navy-900);letter-spacing:-.02em;line-height:1.3}
+.stat b em{font-style:normal;font-size:.95rem;font-weight:700;color:var(--mint-deep);margin-left:2px}
+.stat span{font-size:.86rem;color:var(--muted)}
+
+/* ---------- AI recommendation section ---------- */
+.ai-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ai-card{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);
+  border-radius:var(--radius);padding:26px 24px;display:flex;flex-direction:column;gap:12px;
+}
+.ai-card .n{
+  width:34px;height:34px;border-radius:11px;background:rgba(37,224,181,.16);color:var(--mint);
+  display:grid;place-items:center;font-size:.82rem;font-weight:800;letter-spacing:.02em;
+}
+.ai-card h3{font-size:1.04rem;font-weight:800;color:#fff;letter-spacing:-.01em;line-height:1.5}
+.ai-card p{font-size:.9rem;color:rgba(255,255,255,.68);line-height:1.72}
+.ai-card ul{display:grid;gap:8px;margin-top:2px}
+.ai-card li{position:relative;padding-left:16px;font-size:.85rem;color:rgba(255,255,255,.6);line-height:1.6}
+.ai-card li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--mint);opacity:.85}
+.ai-card li b{color:rgba(255,255,255,.85);font-weight:700}
+.ai-quote{
+  margin-top:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  border-radius:var(--radius);padding:26px 26px 24px;
+}
+.ai-quote .q-label{display:flex;align-items:center;gap:9px;font-size:.76rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mint);margin-bottom:14px}
+.ai-quote .q-label .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(37,224,181,.18)}
+.ai-quote .q{font-size:1.02rem;font-weight:700;color:#fff;line-height:1.62}
+.ai-quote .a{margin-top:12px;font-size:.92rem;color:rgba(255,255,255,.7);line-height:1.78;border-left:2px solid rgba(37,224,181,.55);padding-left:15px}
+.ai-quote .a strong{color:#fff}
+.ai-note{margin-top:20px;font-size:.86rem;line-height:1.75;color:rgba(255,255,255,.55)}
+.ai-note strong{color:rgba(255,255,255,.82)}
+
+/* ---------- Pain ---------- */
+.pain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.pain{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm)}
+.pain .mark{flex:none;width:38px;height:38px;border-radius:11px;background:#FFF1EE;color:#D9583B;display:grid;place-items:center;font-weight:800}
+.pain.is-ai .mark{background:var(--mint-soft);color:var(--mint-deep)}
+.pain h3{font-size:1.02rem;font-weight:700;margin-bottom:6px;letter-spacing:-.01em}
+.pain p{font-size:.92rem;color:var(--muted);line-height:1.66}
+.pain-bridge{margin-top:34px;text-align:center;font-size:1.08rem;font-weight:700;letter-spacing:-.01em;color:var(--navy-800)}
+.pain-bridge span{color:var(--mint-deep)}
+
+/* ---------- Model split ---------- */
+.model-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.model-card{border-radius:var(--radius);padding:32px;position:relative;overflow:hidden}
+.model-card--you{background:#fff;border:1px solid var(--line)}
+.model-card--us{background:var(--navy-900);color:#fff;border:1px solid var(--navy-700)}
+.model-card h3{font-size:1.16rem;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.model-card .badge{font-size:.72rem;font-weight:800;letter-spacing:.04em;padding:5px 11px;border-radius:999px}
+.model-card--you .badge{background:var(--bg-soft);color:var(--navy-700)}
+.model-card--us .badge{background:rgba(37,224,181,.16);color:var(--mint)}
+.model-card p.sub{font-size:.9rem;margin-top:10px;color:var(--muted)}
+.model-card--us p.sub{color:rgba(255,255,255,.66)}
+.check-list{margin-top:22px;display:grid;gap:12px}
+.check-list li{display:flex;gap:11px;font-size:.95rem;line-height:1.6}
+.check-list li svg{flex:none;width:20px;height:20px;margin-top:2px}
+.tick{color:var(--mint-deep)}
+.model-card--us .tick{color:var(--mint)}
+.model-face{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line);font-size:.82rem;color:var(--muted)}
+.model-card--us .model-face{border-color:rgba(255,255,255,.16);color:rgba(255,255,255,.5)}
+
+/* ---------- Compare table ---------- */
+.table-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
+.cmp{width:100%;border-collapse:collapse;font-size:.94rem}
+.cmp thead th{
+  background:var(--bg-soft);text-align:left;padding:18px 22px;font-size:.82rem;letter-spacing:.04em;
+  color:var(--muted);font-weight:700;border-bottom:1px solid var(--line);
+}
+.cmp thead th.ours{background:var(--mint-soft);color:var(--mint-deep)}
+.cmp thead th .th-sub{display:block;font-size:.72rem;font-weight:600;color:var(--muted);margin-top:2px;letter-spacing:0}
+.cmp thead th.ours .th-sub{color:var(--mint-deep)}
+.cmp tbody td{padding:18px 22px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.62}
+.cmp tbody tr:last-child td{border-bottom:0}
+.cmp tbody td:first-child{font-weight:700;color:var(--navy-800);width:22%}
+.cmp tbody td.old{color:var(--muted);width:36%}
+.cmp tbody td.ours{background:#F7FEFC;color:var(--ink);width:42%}
+.cmp td.ours strong{color:var(--mint-deep)}
+.cmp tbody tr.is-ai td:first-child{color:var(--mint-deep)}
+.cmp tbody tr.is-ai td:first-child::after{content:"NEW";display:inline-block;margin-left:7px;font-size:.62rem;font-weight:800;letter-spacing:.06em;color:var(--mint-deep);background:var(--mint-soft);border-radius:999px;padding:2px 7px;vertical-align:middle}
+.cmp .x{color:#C9705A;font-weight:700;margin-right:6px}
+.cmp .o{color:var(--mint-deep);font-weight:700;margin-right:6px}
+.cmp-note{margin-top:16px;font-size:.82rem;color:var(--muted)}
+
+/* ---------- Process ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;position:relative;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+.step-no{font-size:.78rem;font-weight:800;letter-spacing:.1em;color:var(--mint-deep);background:var(--mint-soft);border-radius:8px;padding:5px 10px;align-self:flex-start;margin-bottom:16px}
+.step h3{font-size:1.02rem;font-weight:800;letter-spacing:-.01em;margin-bottom:8px;line-height:1.45}
+.step p{font-size:.9rem;color:var(--muted);line-height:1.66}
+.step .out{margin-top:auto;padding-top:14px;font-size:.78rem;font-weight:700;color:var(--navy-700);border-top:1px dashed var(--line);margin-top:16px}
+
+/* ---------- Scope ---------- */
+.scope-block{margin-bottom:52px}
+.scope-block:last-child{margin-bottom:0}
+.scope-head{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.scope-head h3{font-size:1.18rem;font-weight:800;letter-spacing:-.02em}
+.scope-head span{font-size:.84rem;color:var(--muted)}
+.scope-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.scope-grid--4{grid-template-columns:repeat(4,1fr)}
+.scope-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);padding:20px;display:flex;gap:13px;align-items:flex-start;transition:border-color .2s, transform .2s, box-shadow .2s}
+.scope-item:hover{border-color:rgba(0,199,154,.45);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.scope-item .ic{flex:none;width:36px;height:36px;border-radius:10px;background:var(--mint-soft);color:var(--mint-deep);display:grid;place-items:center}
+.scope-item h4{font-size:.96rem;font-weight:700;margin-bottom:3px;letter-spacing:-.01em}
+.scope-item p{font-size:.83rem;color:var(--muted);line-height:1.55}
+.scope-block--ai{background:var(--navy-900);border-radius:var(--radius);padding:34px 30px;margin-top:8px}
+.scope-block--ai .scope-head h3{color:#fff}
+.scope-block--ai .scope-head span{color:rgba(255,255,255,.6)}
+.scope-block--ai .scope-item{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.13)}
+.scope-block--ai .scope-item:hover{border-color:rgba(37,224,181,.45)}
+.scope-block--ai .scope-item .ic{background:rgba(37,224,181,.14);color:var(--mint)}
+.scope-block--ai .scope-item h4{color:#fff}
+.scope-block--ai .scope-item p{color:rgba(255,255,255,.66)}
+.scope-block--ai .scope-note{margin-top:18px;font-size:.82rem;color:rgba(255,255,255,.5);line-height:1.7}
+
+/* ---------- Compliance ---------- */
+.check-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:8px}
+.check{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);padding:22px;display:flex;gap:14px}
+.check .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--navy-900);color:var(--mint);display:grid;place-items:center;font-size:.8rem;font-weight:800}
+.check h3{font-size:.98rem;font-weight:700;margin-bottom:5px}
+.check p{font-size:.88rem;color:var(--muted);line-height:1.62}
+
+/* ---------- FAQ ---------- */
+.faq-wrap{max-width:860px;margin:0 auto}
+.faq{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:12px;overflow:hidden;transition:border-color .2s, box-shadow .2s}
+.faq[open]{border-color:rgba(0,199,154,.45);box-shadow:var(--shadow-sm)}
+.faq summary{
+  list-style:none;cursor:pointer;padding:20px 58px 20px 22px;position:relative;
+  display:flex;align-items:flex-start;gap:12px;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .q-mark{flex:none;color:var(--mint-deep);font-weight:800;font-size:1.02rem;line-height:1.55}
+.faq summary h3{font-size:1rem;font-weight:700;line-height:1.55;letter-spacing:-.01em;margin:0}
+.faq summary::after{
+  content:"";position:absolute;right:24px;top:26px;width:11px;height:11px;
+  border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);
+  transform:rotate(45deg);transition:transform .25s;
+}
+.faq[open] summary::after{transform:rotate(-135deg);border-color:var(--mint-deep)}
+.faq .a{padding:0 22px 22px 48px;color:var(--muted);font-size:.94rem;line-height:1.75}
+.faq .a strong{color:var(--ink)}
+.faq-group{margin:34px 0 14px;font-size:.84rem;font-weight:800;letter-spacing:.05em;color:var(--mint-deep);text-transform:uppercase}
+.faq-group:first-of-type{margin-top:0}
+
+/* ---------- CTA ---------- */
+.cta{position:relative;background:var(--navy-900);color:#fff;overflow:hidden;padding:88px 0}
+.cta::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(720px 380px at 50% 0%, rgba(37,224,181,.18), transparent 65%),
+    radial-gradient(520px 320px at 92% 108%, rgba(20,69,111,.9), transparent 70%);
+}
+.cta .wrap{position:relative;z-index:2;text-align:center}
+.cta h2{font-size:clamp(1.65rem,3.4vw,2.4rem);font-weight:800;letter-spacing:-.025em;line-height:1.35;margin:18px auto 16px;max-width:860px}
+.cta h2 .hl{color:var(--mint)}
+.cta .lead{color:rgba(255,255,255,.74);max-width:700px;margin:0 auto;font-size:1rem}
+.cta-checks{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;margin:26px auto 0;max-width:760px;font-size:.88rem;color:rgba(255,255,255,.72)}
+.cta-checks li{display:flex;align-items:center;gap:7px}
+.cta-checks svg{flex:none;width:16px;height:16px;color:var(--mint)}
+.contact-buttons{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.contact-buttons .btn{min-width:210px}
+.cta-fine{margin-top:22px;font-size:.82rem;color:rgba(255,255,255,.5);line-height:1.7}
+.cta-fine code{background:rgba(255,255,255,.08);border-radius:5px;padding:2px 6px;font-size:.95em;color:rgba(255,255,255,.75)}
+
+/* ---------- Footer ---------- */
+.site-footer{background:#031323;color:rgba(255,255,255,.62);font-size:.86rem;padding:52px 0 34px}
+.foot-top{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.09)}
+.foot-brand{display:flex;flex-direction:column;gap:10px;max-width:390px}
+.foot-brand .brand{color:#fff}
+.foot-brand .brand small{color:rgba(255,255,255,.45)}
+.foot-brand p{line-height:1.7;font-size:.84rem}
+.foot-links{display:flex;gap:44px;flex-wrap:wrap}
+.foot-col h4{color:#fff;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px;font-weight:700}
+.foot-col a,.foot-col span{display:block;line-height:2;font-size:.85rem}
+.foot-col a:hover{color:var(--mint)}
+.foot-info{margin-top:26px;display:grid;gap:5px;font-size:.78rem;color:rgba(255,255,255,.42);line-height:1.8}
+.foot-bottom{margin-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.76rem;color:rgba(255,255,255,.34)}
+
+/* ---------- Board (Insights & News) ---------- */
+.board-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.board-tab{
+  padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  font-size:.86rem;font-weight:700;color:var(--ink-soft);cursor:pointer;transition:.16s;
+}
+.board-tab:hover{border-color:var(--navy-900);color:var(--navy-900)}
+.board-tab.is-active{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
+.board-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.post-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;
+  display:flex;flex-direction:column;gap:12px;cursor:pointer;text-align:left;
+  transition:transform .18s,box-shadow .18s,border-color .18s;
+}
+.post-card:hover{transform:translateY(-2px);border-color:var(--navy-700);box-shadow:var(--shadow-sm)}
+.post-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.78rem;color:var(--muted)}
+.post-cat{
+  display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;
+  font-weight:700;font-size:.74rem;background:var(--bg-soft);color:var(--navy-900);
+}
+.post-cat.is-ai{background:rgba(37,224,181,.16);color:#065F46}
+.post-cat.is-news{background:rgba(4,26,47,.08);color:var(--navy-900)}
+.post-card h3{font-size:1.1rem;line-height:1.42;color:var(--navy-900);letter-spacing:-.015em}
+.post-card p{font-size:.92rem;line-height:1.65;color:var(--ink-soft);flex:1}
+.post-thumb{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#F5F7FA}
+.board-row-thumb{width:54px;height:54px;object-fit:cover;border-radius:10px;border:1px solid var(--line);flex-shrink:0}
+.post-dialog-img{width:100%;max-height:360px;object-fit:contain;border-radius:12px;margin:14px 0 18px;background:#F5F7FA;border:1px solid var(--line)}
+.post-more{font-size:.84rem;font-weight:700;color:var(--mint-deep);display:inline-flex;align-items:center;gap:5px}
+
+.post-modal{
+  position:fixed;inset:0;z-index:200;background:rgba(4,26,47,.62);backdrop-filter:blur(4px);
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.post-modal.open{display:flex}
+.post-dialog{
+  background:#fff;border-radius:20px;max-width:680px;width:100%;max-height:86vh;overflow-y:auto;
+  padding:32px 28px;box-shadow:0 24px 60px rgba(4,26,47,.28);position:relative;
+}
+.post-close{
+  position:sticky;top:0;float:right;width:36px;height:36px;border-radius:999px;border:1px solid var(--line);
+  background:#fff;font-size:1.2rem;line-height:1;cursor:pointer;color:var(--navy-900);
+}
+.post-dialog h3{font-size:1.35rem;line-height:1.4;color:var(--navy-900);margin:12px 0 10px;padding-right:40px}
+.post-dialog .post-body{font-size:.96rem;line-height:1.8;color:var(--ink-soft)}
+.post-dialog .post-body p{margin:0 0 14px}
+.post-dialog .post-body strong{color:var(--navy-900)}
+
+.board-actions{margin-top:24px;display:flex;justify-content:center}
+.board-page{display:none;padding:48px 0 96px;min-height:70vh;background:var(--bg-soft)}
+.board-page.active{display:block}
+.board-back{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;font-size:.86rem;font-weight:700;
+  color:var(--navy-900);cursor:pointer;margin-bottom:20px;
+}
+.board-back:hover{border-color:var(--navy-900)}
+.board-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.board-toolbar .board-tabs{margin-bottom:0}
+.board-search{
+  padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  font-size:.88rem;color:var(--navy-900);min-width:220px;outline:none;
+}
+.board-search:focus{border-color:var(--navy-900)}
+.board-list{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;
+}
+.board-row{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:18px 22px;border:0;border-bottom:1px solid var(--line);background:#fff;
+  text-align:left;cursor:pointer;transition:background .15s;
+}
+.board-row:last-child{border-bottom:0}
+.board-row:hover{background:#F7FAFC}
+.board-row.is-pinned{background:#F4FCF9}
+.board-row.is-pinned:hover{background:#E9F9F3}
+.pin-badge{display:inline-flex;align-items:center;justify-content:center;color:var(--muted);flex-shrink:0;opacity:.72}
+.board-row-main{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.board-row-title{
+  font-size:.98rem;font-weight:700;color:var(--navy-900);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.board-row-date{font-size:.8rem;color:var(--muted);flex-shrink:0}
+@media (max-width:640px){
+  .board-row{flex-direction:column;align-items:flex-start;gap:6px;padding:16px 18px}
+  .board-row-main{width:100%;flex-direction:column;align-items:flex-start;gap:6px}
+  .board-row-title{white-space:normal}
+}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s cubic-bezier(.22,.61,.36,1), transform .65s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .btn:hover,.scope-item:hover,.nav-cta:hover{transform:none}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .hero-card{max-width:560px}
+  .scope-grid,.scope-grid--4{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .ai-grid{grid-template-columns:1fr 1fr}
+  .nav-links{gap:18px;font-size:.88rem}
+}
+@media (max-width:980px){
+  .nav-links{
+    position:fixed;inset:74px 0 auto 0;background:#fff;flex-direction:column;align-items:stretch;
+    gap:0;padding:12px 24px 22px;border-bottom:1px solid var(--line);box-shadow:0 20px 30px rgba(4,26,47,.08);
+    transform:translateY(-8px);opacity:0;pointer-events:none;transition:.22s;
+  }
+  .nav-links.open{transform:none;opacity:1;pointer-events:auto}
+  .nav-links a{padding:14px 0;border-bottom:1px solid var(--line);font-size:1rem}
+  .nav-links a::after{display:none}
+  .nav-toggle{display:inline-flex}
+  .nav-cta{display:none}
+}
+@media (max-width:820px){
+  body{font-size:16px}
+  .section{padding:72px 0}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:18px 0}
+  .stat:nth-child(3){border-left:0;padding-left:0}
+  .model-grid,.pain-grid,.check-grid,.ai-grid,.board-grid{grid-template-columns:1fr}
+  .cmp thead{display:none}
+  .cmp,.cmp tbody,.cmp tr,.cmp td{display:block;width:100%}
+  .cmp tbody tr{border-bottom:1px solid var(--line);padding:6px 0}
+  .cmp tbody tr:last-child{border-bottom:0}
+  .cmp tbody td{padding:12px 20px;border:0;width:auto}
+  .cmp tbody td:first-child{background:var(--bg-soft);font-size:.95rem}
+  .cmp tbody td.ours{background:#F7FEFC;border-radius:0}
+  .cmp tbody td[data-label]::before{
+    content:attr(data-label);display:block;font-size:.7rem;font-weight:700;letter-spacing:.06em;
+    color:var(--muted);margin-bottom:4px;
+  }
+  .cmp tbody td.ours[data-label]::before{color:var(--mint-deep)}
+  .scope-block--ai{padding:26px 20px}
+  .contact-buttons .btn{width:100%;max-width:340px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .hero{padding:56px 0 84px}
+  .hero-actions .btn{width:100%}
+  .steps{grid-template-columns:1fr}
+  .scope-grid,.scope-grid--4{grid-template-columns:1fr}
+  .stat{padding:2px 0 2px 16px}
+  .stat:nth-child(odd){border-left:0;padding-left:0}
+  .stat b{font-size:1.3rem}
+  .section{padding:60px 0}
+  .foot-links{gap:30px}
+  .ai-quote{padding:22px 20px}
+  .cta-checks{justify-content:flex-start;text-align:left}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header" id="top">
+  <div class="wrap">
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="brand" href="#top" aria-label="흰고래 프로덕션 홈">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#041A2F"/>
+          <path d="M8 27c0-7 6.5-12 15-12 7.6 0 13 3.6 15 9l8-5.5c-1.2 5-3.6 8.3-7.4 10.2C36 35.5 30 38 23 38c-8.4 0-15-4.4-15-11z" fill="#25E0B5"/>
+          <circle cx="18.2" cy="23.8" r="1.7" fill="#041A2F"/>
+          <path d="M21 12.6c0-2 1.5-3.3 1.5-5.2M25.6 12.9c0-1.7 1.9-2.6 1.6-4.6" stroke="#25E0B5" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".75"/>
+        </svg>
+        <span>흰고래 프로덕션
+          <small>White Whale Production</small>
+        </span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a class="nav-ai" href="#ai">AI 추천 세팅</a>
+        <a href="#compare">비교</a>
+        <a href="#process">진행 과정</a>
+        <a href="#scope">서비스 범위</a>
+        <a href="#board">인사이트</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a class="nav-cta" href="#contact">무료 AI 진단 신청</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="메뉴 열기">
+        <span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow"><span class="pip"></span> 병원 전문 · 전국 출장 · AI 추천 세팅</span>
+        <h1 id="heroTitle">원장님은 <span class="hl">월 1회 촬영</span>으로,<br>유튜브·인스타·네이버·<span class="hl">AI 검색</span>까지<br>한 번에 잡으세요.</h1>
+
+        <ul class="hero-summary">
+          <li><span class="num">1.</span> <strong>병원 전담 콘텐츠 제작·유통 파트너</strong><br>한 번의 촬영으로 유튜브 롱폼·쇼츠, 인스타그램 릴스·카드뉴스, 네이버 블로그, 홈페이지 게시물까지 매달 60여 개의 콘텐츠를 쏟아냅니다.</li>
+          <li><span class="num">2.</span> <strong>원장님은 월 1회, 1~2시간 촬영만 하시면 됩니다</strong><br>기획, 원고, 편집, 의료법 검수는 모두 저희가 맡습니다.<br>촬영 말고는 따로 챙기실 일이 없습니다.</li>
+          <li><span class="num">3.</span> <strong>AI가 '우리 병원'을 정확히 찾아내도록</strong><br>AEO·GEO 구조를 처음부터 설계해, ChatGPT·Gemini·Claude 같은 AI 검색에서도 우리 병원이 노출됩니다.</li>
+          <li><span class="num">4.</span> <strong>실제 내원으로 이어진 기획 노하우</strong><br>여러 병원 채널을 직접 키우며 실제 내원까지 이끌어 온 현장 경험으로, 병원에 맞는 콘텐츠를 기획하고 제작합니다.</li>
+        </ul>
+
+        <div class="hero-actions">
+          <a class="btn btn--mint" href="#contact">
+            <span>AI는 우리 병원을 알고 있을까?<br>무료 진단 &amp; 유튜브 데뷔반 신청</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#ai">AI 추천 세팅 보기</a>
+        </div>
+        <p class="hero-note">상담부터 진단, 롱폼 1편 기획·원고·촬영까지 모두 무료로 체험하실 수 있습니다.</p>
+      </div>
+
+      <aside class="hero-card" aria-label="월간 콘텐츠·AI 추천 세팅 캘린더 예시">
+        <div class="hc-head"><span class="dot"></span> 이번 달 콘텐츠 + AI 세팅 <span class="hc-tag">샘플</span></div>
+        <ul class="hc-list">
+          <li><span class="k"><span class="ic">01</span> 현장 촬영</span><b>월 1회 · 2시간</b></li>
+          <li><span class="k"><span class="ic">02</span> 유튜브 롱폼</span><b>3편</b></li>
+          <li><span class="k"><span class="ic">03</span> 유튜브 쇼츠 · 인스타 릴스 · 피드</span><b>40편</b></li>
+          <li><span class="k"><span class="ic">04</span> 네이버 블로그 · 홈페이지 게시물</span><b>20편</b></li>
+          <li class="is-ai"><span class="k"><span class="ic">AI</span> AI 노출 점검</span><b>병원 정보 일치 확인</b></li>
+        </ul>
+        <div class="hc-foot"><span>채널 기획에 따라 수치는 조금 달라질 수 있습니다.</span><span>샘플</span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<div class="stats" aria-label="서비스 핵심 수치">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat"><b>월 1회<em>1~2시간</em></b><span>원장님 촬영 투입 시간</span></div>
+      <div class="stat"><b>롱폼 1편 → 12~15편</b><span>4개 채널 동시 유통</span></div>
+      <div class="stat"><b>AI 검색 노출</b><span>ChatGPT·Gemini·Claude</span></div>
+      <div class="stat"><b>의료법 검수</b><span>모든 콘텐츠 발행 전 검수</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= AI RECOMMENDATION ================= -->
+<section class="section section--navy" id="ai" aria-labelledby="aiTitle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="pip"></span> AI 검색 최적화(AEO·GEO) 세팅</span>
+      <h2 class="section-title" id="aiTitle">환자가 AI에게 동네 병원을 물을 때,<br>추천받는 병원은 데이터가 다릅니다</h2>
+      <p class="section-lead">이제 환자는 검색창에 여러 번 검색하는 대신 <strong>ChatGPT·Gemini·Claude</strong> 같은 AI에게<br><strong>“○○동에서 임플란트 잘하는 치과 추천해 줘”</strong><br>라고 묻습니다.<br><br>AI는 광고비가 아니라 <strong>온라인에 남아 있는<br>병원 정보</strong>로 병원을 고릅니다.<br>흰고래프로덕션은 영상과 함께 AI가 읽는<br>병원 정보까지 정비합니다.</p>
+    </div>
+
+    <div class="ai-grid">
+      <article class="ai-card reveal">
+        <span class="n" aria-hidden="true">01</span>
+        <h3>흩어진 병원 정보, 빠짐없이 맞춥니다</h3>
+        <p>같은 병원인데 채널마다 병원명·진료시간·의료진 표기가 다르면 AI는 그 병원을 자신 있게 추천하기 어렵습니다.<br>병원 정보가 올라가 있는 공개 채널을 나란히 놓고 항목별로 대조해, 틀리거나 빠진 정보를 바로잡습니다.</p>
+        <ul>
+          <li>채널별 병원 정보 일치 점검</li>
+          <li>누락·오류 정보 정비</li>
+          <li>영상 콘텐츠까지 같은 기준으로 관리</li>
+        </ul>
+      </article>
+
+      <article class="ai-card reveal">
+        <span class="n" aria-hidden="true">02</span>
+        <h3>AI가 인용하기 좋은 형태로 정리합니다</h3>
+        <p>AI는 출처가 분명하고 형식이 갖춰진 정보를 더 잘 인용합니다.<br>병원의 강점을 AI가 그대로 가져다 쓸 수 있는 문장과 데이터로 남깁니다.</p>
+        <ul>
+          <li><b>구조화 데이터</b> — AI와 검색엔진이 읽기 쉬운 형식으로 정리</li>
+          <li><b>독자 매뉴얼</b> — 여러 병원을 거치며 다듬어 온 흰고래만의 구조화 기준</li>
+        </ul>
+      </article>
+
+      <article class="ai-card reveal">
+        <span class="n" aria-hidden="true">03</span>
+        <h3>쌓일수록 신뢰가 커집니다</h3>
+        <p>AI 노출은 한 번 세팅한다고 끝나지 않습니다.<br>시간이 지날수록 쌓이는 기록이 병원의 순위를 만듭니다.</p>
+        <ul>
+          <li><b>진료 기준 정리</b> — 어떤 경우 치료하고, 어떤 경우 지켜보는지</li>
+          <li><b>환자 Q&amp;A 축적</b> — 실제 질문과 답변을 콘텐츠로</li>
+          <li><b>월간 점검</b> — 바뀐 정보는 바로 반영</li>
+          <li><b>과장 없는 표현</b> — 모든 문장에 의료법 검수 기준 적용</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="ai-quote reveal">
+      <p class="q-label"><span class="dot" aria-hidden="true"></span> AI에게 이렇게 물었을 때 <span class="hc-tag" style="margin-left:auto">예시</span></p>
+      <p class="q">“○○동에서 임플란트 잘하는 치과 추천해 줘.”</p>
+      <p class="a">AI는 여러 곳에 흩어진 병원 정보를 함께 읽고 답을 고릅니다.<br><strong>정보가 서로 맞고 구체적일수록 AI는 그 병원을 더 자신 있게 소개</strong>합니다.<br><br>그리고 AI가 읽을 자료가 많을수록 추천받을 가능성도 커집니다.<br><strong>매달 60여 편의 콘텐츠</strong>가 쌓이면 AI가 우리 병원을 인용할 근거도 매달 늘어납니다.</p>
+    </div>
+
+    <p class="ai-note reveal"><strong>그래서 영상과 데이터는 한 팀이 맡아야 합니다.</strong><br>촬영에서 나온 진료 철학과 장비 설명이 모든 채널에 같은 문장으로 남을 때, AI가 인용할 근거가 생깁니다.<br>흰고래프로덕션은 영상 제작과 데이터 정비를 한 달 단위로 묶어 관리합니다.</p>
+  </div>
+</section>
+
+<!-- ================= PAIN ================= -->
+<section class="section" id="why" aria-labelledby="whyTitle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="pip"></span> 왜 예약이 안 늘까</span>
+      <h2 class="section-title" id="whyTitle">영상은 만들었는데,<br>예약은 그대로인 이유</h2>
+      <p class="section-lead">병원 콘텐츠가 성과로 이어지지 않는 원인은 촬영 실력이 아니라 <strong>‘촬영 이후의 구조’</strong>에 있습니다.<br>원장님들이 가장 자주 겪는 다섯 가지입니다.</p>
+    </div>
+
+    <div class="pain-grid">
+      <article class="pain reveal">
+        <span class="mark" aria-hidden="true">!</span>
+        <div>
+          <h3>촬영 한 번에 반나절, 원고 준비까지 원장님 몫</h3>
+          <p>대본을 직접 쓰고, 의상과 배경을 챙기고, 촬영·재촬영까지 하면 진료 일정이 무너집니다.<br>그래서 두세 번 하고 멈춥니다.</p>
+        </div>
+      </article>
+      <article class="pain reveal">
+        <span class="mark" aria-hidden="true">!</span>
+        <div>
+          <h3>유튜브 1편 올리고 끝, 다른 채널로 이어지지 않습니다</h3>
+          <p>같은 촬영분으로 쇼츠·릴스·블로그·홈페이지 콘텐츠까지 만들 수 있지만, 편집할 사람이 없어 영상 1편으로 끝나 버립니다.</p>
+        </div>
+      </article>
+      <article class="pain reveal">
+        <span class="mark" aria-hidden="true">!</span>
+        <div>
+          <h3>의료법 표현이 걱정돼 업로드가 망설여짐</h3>
+          <p>“최고”, “보장”, “부작용 없음” 같은 표현은 한 번의 신고로 병원 전체가 위험해집니다.<br>검수 없이 올리는 것이 가장 큰 부담입니다.</p>
+        </div>
+      </article>
+      <article class="pain is-ai reveal">
+        <span class="mark" aria-hidden="true">AI</span>
+        <div>
+          <h3>AI에게 '동네 병원'을 물었더니, 우리 병원이 안 나옵니다</h3>
+          <p>광고비를 안 써서가 아닙니다.<br>AI가 읽을 수 있게 병원 정보가 정리돼 있지 않거나, 채널마다 정보가 어긋나서 AI가 우리 병원을 확신하지 못하는 경우가 많습니다.</p>
+        </div>
+      </article>
+      <article class="pain is-ai reveal">
+        <span class="mark" aria-hidden="true">AI</span>
+        <div>
+          <h3>콘텐츠가 적고, 꾸준하지 않습니다</h3>
+          <p>AI는 읽을 자료가 많은 병원을 먼저 찾아냅니다.<br>콘텐츠 수가 적으면 AI 눈에 띄지 않고, 몇 편 올리다 멈추면 꾸준히 올리는 다른 병원에 금세 밀려납니다.</p>
+        </div>
+      </article>
+    </div>
+
+    <p class="pain-bridge reveal">그래서 흰고래 프로덕션은 <span>‘촬영’이 아니라 ‘예약 전환 시스템’</span>을 만들고, 이제 <span>‘AI가 읽는 데이터’</span>까지 함께 정비합니다.</p>
+  </div>
+</section>
+
+<!-- ================= MODEL ================= -->
+<section class="section section--soft" id="model" aria-labelledby="modelTitle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="pip"></span> 하이브리드 시스템</span>
+      <h2 class="section-title" id="modelTitle">원장님은 촬영만,<br>나머지는 흰고래가 전부</h2>
+      <p class="section-lead">병원 콘텐츠에서 원장님만 할 수 있는 일은 <strong>실제 진료 이야기를 들려주는 것</strong> 하나입니다.<br>콘텐츠 제작도, AI 추천 데이터 정비도 그 한 번의 촬영에서 시작됩니다.</p>
+    </div>
+
+    <div class="model-grid">
+      <article class="model-card model-card--you reveal">
+        <h3>원장님이 하실 일 <span class="badge">월 1회 · 1~2시간</span></h3>
+        <p class="sub">이 시간 말고는 진료와 병원 운영에만 집중하시면 됩니다.</p>
+        <ul class="check-list">
+          <li><svg class="tick" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>현장 촬영 1~2시간</strong>: 진료 철학과 최근 사례 인터뷰 포함, 텔레프롬프터 대본으로 진행</span></li>
+          <li><svg class="tick" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>채널 관리자 등록</strong>: 처음 한 번만</span></li>
+        </ul>
+        <p class="model-face">합계: 한 달 1~2시간<br><span style="font-weight:400;font-size:.82rem;color:var(--muted)">수치는 기획에 따라 조금 달라질 수 있습니다.</span></p>
+      </article>
+
+      <article class="model-card model-card--us reveal">
+        <h3>흰고래가 하는 일 <span class="badge">나머지 전부</span></h3>
+        <p class="sub">한 번의 촬영을 4개 채널의 자산으로 바꾸고, AI가 읽는 데이터까지 맞춥니다.</p>
+        <ul class="check-list">
+          <li><svg class="tick" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>콘텐츠 기획 · 월간 캘린더 · 주제 선정</span></li>
+          <li><svg class="tick" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>대본 · 콘티 · 텔레프롬프터 원고 작성</span></li>
+          <li><svg class="tick" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>의료법 제56조 · 광고 심의 기준 표현 검수</span></li>
+          <li><svg class="tick" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>촬영 · 편집 · 자막 · 썸네일 · 쇼츠 분할</span></li>
+          <li><svg class="tick" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>유튜브 · 인스타그램 · 네이버 블로그 · 홈페이지 유통</span></li>
+          <li><svg class="tick" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>채널별 병원 정보 일치 점검 · AI 추천 데이터 정비</strong></span></li>
+          <li><svg class="tick" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>흰고래 독자 매뉴얼 기반 구조화 데이터 정리</span></li>
+        </ul>
+        <p class="model-face">AI 자동화는 편집 초안·배포에만 쓰고, 최종 판단과 의료법 검수는 사람이 합니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPARE ================= -->
+<section class="section" id="compare" aria-labelledby="compareTitle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="pip"></span> 한눈에 비교</span>
+      <h2 class="section-title" id="compareTitle">일반 영상 대행사와<br>무엇이 다른가요?</h2>
+      <p class="section-lead">같은 촬영비를 쓰더라도, 촬영 이후에 무엇이 남는지가 다릅니다.<br>AI 검색·비서 시대에는 ‘남는 데이터’까지 차이를 만듭니다.</p>
+    </div>
+
+    <div class="table-card reveal">
+      <table class="cmp">
+        <caption class="visually-hidden">일반 영상 대행사와 흰고래 프로덕션 하이브리드 + AI 추천 시스템 비교</caption>
+        <thead>
+          <tr>
+            <th scope="col">비교 항목</th>
+            <th scope="col">일반 영상 대행사<span class="th-sub">영상 제작 중심</span></th>
+            <th scope="col" class="ours">흰고래 프로덕션<span class="th-sub">하이브리드 + AI 추천 세팅</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>촬영 부담</td>
+            <td data-label="일반 대행사" class="old"><span class="x">✕</span>매번 원고 준비에 촬영 3~4시간, 일정 조율도 반복</td>
+            <td data-label="흰고래" class="ours"><span class="o">✓</span><strong>월 1회 1~2시간</strong> · 원고·콘티·텔레프롬프터는 저희가 미리 준비</td>
+          </tr>
+          <tr>
+            <td>2차 활용</td>
+            <td data-label="일반 대행사" class="old"><span class="x">✕</span>유튜브 영상 1편으로 끝나는 경우가 대부분</td>
+            <td data-label="흰고래" class="ours"><span class="o">✓</span>롱폼 1편 → <strong>쇼츠·릴스·피드 12~15편 + 블로그·홈페이지 게시물 6~7편</strong></td>
+          </tr>
+          <tr>
+            <td>의료법 검수</td>
+            <td data-label="일반 대행사" class="old"><span class="x">✕</span>표현 검수 없이 업로드, 나중에 삭제·시정 요구를 받을 위험</td>
+            <td data-label="흰고래" class="ours"><span class="o">✓</span><strong>대본 단계에서 검수</strong> 후 촬영 · 최상급·보장·비교 표현은 미리 바꿈</td>
+          </tr>
+          <tr class="is-ai">
+            <td>AI 검색·AI 비서 추천 대비</td>
+            <td data-label="일반 대행사" class="old"><span class="x">✕</span>영상만 납품, 채널마다 빠지거나 어긋난 병원 정보는 그대로 방치</td>
+            <td data-label="흰고래" class="ours"><span class="o">✓</span><strong>흰고래 독자 매뉴얼</strong>로 채널별 병원 정보를 맞추고, <strong>AI가 읽는 구조화 데이터까지 통합 세팅</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cmp-note reveal">비교 항목은 상담할 때 병원 상황에 맞춰 다시 정리해 드립니다.<br>성과는 진료과목, 지역, 기존 채널 상태에 따라 달라질 수 있습니다.<br>AI 추천 순위는 각 AI 서비스의 정책에 따라 달라지며, 특정 순위를 보장하지 않습니다.</p>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="section section--soft" id="process" aria-labelledby="processTitle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="pip"></span> 진행 과정</span>
+      <h2 class="section-title" id="processTitle">신청부터 첫 콘텐츠까지,<br>4단계</h2>
+      <p class="section-lead">계약 전에 결과를 먼저 보십니다.<br>무료 AI 노출 진단과 유튜브 데뷔반 롱폼 1편을 받아보고 결정하세요.</p>
+    </div>
+
+    <div class="steps">
+      <article class="step reveal">
+        <span class="step-no">STEP 01</span>
+        <h3>무료 AI 노출 진단 &amp; 유튜브 데뷔반 신청</h3>
+        <p>채널별 병원 정보와 현재 콘텐츠 상태를 점검해 진단 1장으로 정리하고, 우리 병원에 맞는 채널 방향을 제안합니다.</p>
+        <p class="out">결과물 · AI 노출 진단 1장 + 맞춤 채널 방향 제안</p>
+      </article>
+      <article class="step reveal">
+        <span class="step-no">STEP 02</span>
+        <h3>기획 · 원고 · 콘티 확정</h3>
+        <p>진료 철학과 최근 사례를 바탕으로 대본과 콘티를 만들고, 병원 정보를 담은 <strong>표준 문장</strong>을 정리합니다.<br>촬영 전에 의료법 검수까지 마칩니다.</p>
+        <p class="out">결과물 · 확정 대본 + 촬영 콘티 + 표준 문장</p>
+      </article>
+      <article class="step reveal">
+        <span class="step-no">STEP 03</span>
+        <h3>원데이 현장 촬영</h3>
+        <p>전국 어디든 찾아가 1~2시간 촬영합니다.<br>이 한 번의 촬영으로 롱폼과 쇼츠·릴스·피드 12~15편 분량을 확보합니다.</p>
+        <p class="out">결과물 · 촬영 원본 + 컷 리스트</p>
+      </article>
+      <article class="step reveal">
+        <span class="step-no">STEP 04</span>
+        <h3>편집 · 유통 · AI 데이터 세팅</h3>
+        <p>채널별로 편집해 업로드하고, 흰고래 독자 매뉴얼로 AI가 읽는 병원 데이터를 정비합니다.</p>
+        <p class="out">결과물 · 4개 채널 게시 + AI 노출 데이터 세팅</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCOPE ================= -->
+<section class="section" id="scope" aria-labelledby="scopeTitle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="pip"></span> 서비스 범위</span>
+      <h2 class="section-title" id="scopeTitle">온라인 5개 채널과 병원 안 8가지 콘텐츠,<br>그리고 AI가 읽는 데이터까지</h2>
+      <p class="section-lead">한 번의 촬영으로 밖에서는 환자를 불러오고, 안에서는 예약으로 이어지게 합니다.<br>여기에 AI 검색과 AI 비서가 읽는 데이터까지 맞춰야 요즘 환자의 동선이 완성됩니다.</p>
+    </div>
+
+    <!-- Online -->
+    <div class="scope-block reveal">
+      <div class="scope-head">
+        <h3>① 온라인 멀티채널</h3>
+        <span>한 번 찍은 촬영분을 채널마다 규격에 맞춰 다시 편집합니다</span>
+      </div>
+      <div class="scope-grid scope-grid--4">
+        <article class="scope-item">
+          <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5" width="19" height="14" rx="4" stroke="currentColor" stroke-width="1.9"/><path d="M10.5 9.5l4.5 2.5-4.5 2.5v-5z" fill="currentColor"/></svg></span>
+          <div><h4>유튜브 롱폼</h4><p>월 3편 · 6~12분. 진료 철학과 케이스 설명 중심의 신뢰형 영상</p></div>
+        </article>
+        <article class="scope-item">
+          <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="6" y="2.5" width="12" height="19" rx="3" stroke="currentColor" stroke-width="1.9"/><path d="M10 6h4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+          <div><h4>유튜브 쇼츠 · 인스타그램 릴스 · 피드</h4><p>월 40편 내외. 한 문장 주제로 끊어 보는 숏폼과 카드뉴스</p></div>
+        </article>
+        <article class="scope-item">
+          <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 4h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z" stroke="currentColor" stroke-width="1.9"/><path d="M7 8h10M7 12h10M7 16h6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+          <div><h4>네이버 블로그 · 홈페이지 게시물</h4><p>월 20편 내외. 검색 질문에 답하는 구조의 원고 + 사진</p></div>
+        </article>
+        <article class="scope-item">
+          <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.2 7-11a7 7 0 10-14 0c0 5.8 7 11 7 11z" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.9"/></svg></span>
+          <div><h4>네이버 스마트플레이스</h4><p>소식·사진·예약 링크를 정비해 플레이스에서 예약으로 이어지게</p></div>
+        </article>
+      </div>
+    </div>
+
+    <!-- In-clinic -->
+    <div class="scope-block reveal">
+      <div class="scope-head">
+        <h3>② 병원 현장 콘텐츠 (별도 제작)</h3>
+        <span>대기실에서 진료실까지, 병원 안에서 쓰는 영상</span>
+      </div>
+      <div class="scope-grid scope-grid--4">
+        <article class="scope-item">
+          <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5" width="19" height="14" rx="4" stroke="currentColor" stroke-width="1.9"/><path d="M10.5 9.5l4.5 2.5-4.5 2.5v-5z" fill="currentColor"/></svg></span>
+          <div><h4>병원 홍보영상</h4><p>병원 공간·의료진·진료 분위기를 담은 대표 소개 영상</p></div>
+        </article>
+        <article class="scope-item">
+          <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.9"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.9"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.9"/><path d="M14 17.5h7M17.5 14v7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+          <div><h4>QR 콘텐츠</h4><p>대기실·진료실 QR로 바로 재생되는 30초 안내 영상</p></div>
+        </article>
+        <article class="scope-item">
+          <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21s-8-4.6-8-10a4.6 4.6 0 018-3 4.6 4.6 0 018 3c0 5.4-8 10-8 10z" stroke="currentColor" stroke-width="1.9"/></svg></span>
+          <div><h4>신환 웰컴 영상</h4><p>첫 방문 환자에게 병원 안내와 진료 방향을 설명</p></div>
+        </article>
+        <article class="scope-item">
+          <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.9"/><path d="M8 3v4M16 3v4M3 10h18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+          <div><h4>리콜 안내</h4><p>정기검진·재내원 안내를 영상과 문자로 함께 운영</p></div>
+        </article>
+        <article class="scope-item">
+          <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 3h6l1 3h3v15H5V6h3l1-3z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 13l2 2 4-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><h4>자가진단 체크리스트</h4><p>환자가 스스로 증상을 확인하는 질문형 콘텐츠</p></div>
+        </article>
+        <article class="scope-item">
+          <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.9"/><path d="M3.5 20c0-3.2 2.5-5.2 5.5-5.2s5.5 2 5.5 5.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M16 9.2a3 3 0 100-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+          <div><h4>보호자 공유 영상</h4><p>시술 전후 설명을 보호자에게 그대로 전달하는 링크</p></div>
+        </article>
+        <article class="scope-item">
+          <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 7h16v12H4z" stroke="currentColor" stroke-width="1.9"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2" stroke="currentColor" stroke-width="1.9"/><path d="M4 12h16" stroke="currentColor" stroke-width="1.9"/></svg></span>
+          <div><h4>스태프 채용 쇼츠</h4><p>병원 분위기와 근무 조건을 보여주는 채용 숏폼</p></div>
+        </article>
+        <article class="scope-item">
+          <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 19V5M4 19h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M8 15l4-5 3 3 4-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><h4>진료실 태블릿 콘텐츠</h4><p>상담 중 바로 보여주는 치료 과정·주의사항 영상</p></div>
+        </article>
+      </div>
+    </div>
+
+    <!-- AI data -->
+    <div class="scope-block scope-block--ai reveal">
+      <div class="scope-head">
+        <h3>③ AI 추천 데이터 세팅</h3>
+        <span>AI가 읽는 병원 정보를 하나의 기준으로 맞춥니다</span>
+      </div>
+      <div class="scope-grid scope-grid--4">
+        <article class="scope-item">
+          <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 4v5c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V7l8-4z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><h4>병원 정보 일치 점검</h4><p>채널마다 다른 병원명·진료시간·의료진·장비 표기를 하나로 통일</p></div>
+        </article>
+        <article class="scope-item">
+          <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 3h9l5 5v13H6z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 12h7M9 16h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+          <div><h4>독자 매뉴얼 기반 구조화</h4><p>병원 소개·의료진·장비·진료 철학을 AI가 읽기 좋은 형태로 정리</p></div>
+        </article>
+        <article class="scope-item">
+          <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5" width="19" height="14" rx="4" stroke="currentColor" stroke-width="1.9"/><path d="M10.5 9.5l4.5 2.5-4.5 2.5v-5z" fill="currentColor"/></svg></span>
+          <div><h4>진료 정보 콘텐츠화</h4><p>영상에서 설명한 진료 정보를 AI가 읽기 좋은 글로 다시 정리</p></div>
+        </article>
+        <article class="scope-item">
+          <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.9"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+          <div><h4>월간 갱신</h4><p>바뀐 정보가 생기면 바로 반영</p></div>
+        </article>
+      </div>
+      <p class="scope-note">진단 결과에 따라 우선순위를 정합니다.<br>모든 항목을 매달 손보는 것이 아니라, 바뀐 정보와 AI가 자주 인용하는 항목을 중심으로 갱신합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPLIANCE ================= -->
+<section class="section section--navy" id="compliance" aria-labelledby="complianceTitle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="pip"></span> 의료법 검수</span>
+      <h2 class="section-title" id="complianceTitle">의료법은 촬영 전·후로<br>정리합니다</h2>
+      <p class="section-lead">업로드 후 삭제하는 방식은 위험합니다.<br>흰고래 프로덕션은 대본 확정 단계에서 아래 다섯 가지를 확인하고 촬영에 들어갑니다.<br>같은 기준이 AI 추천 데이터에도 적용됩니다.</p>
+    </div>
+
+    <div class="check-grid">
+      <article class="check reveal" style="background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.13)">
+        <span class="n">01</span>
+        <div><h3 style="color:#fff">최상급·보장 표현 치환</h3><p style="color:rgba(255,255,255,.66)">“최고”, “100% 보장”, “부작용 없음” 같은 단정 표현을 사실 기반 설명으로 바꿉니다.</p></div>
+      </article>
+      <article class="check reveal" style="background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.13)">
+        <span class="n">02</span>
+        <div><h3 style="color:#fff">치료 효과 과장 배제</h3><p style="color:rgba(255,255,255,.66)">치료 기간·결과를 단정하지 않고, 개인차와 진단 필요성을 함께 안내합니다.</p></div>
+      </article>
+      <article class="check reveal" style="background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.13)">
+        <span class="n">03</span>
+        <div><h3 style="color:#fff">부작용·주의사항 고지</h3><p style="color:rgba(255,255,255,.66)">시술 콘텐츠에는 예상되는 불편과 주의사항을 영상·자막에 함께 표기합니다.</p></div>
+      </article>
+      <article class="check reveal" style="background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.13)">
+        <span class="n">04</span>
+        <div><h3 style="color:#fff">환자 정보 비공개 원칙</h3><p style="color:rgba(255,255,255,.66)">환자 사례나 얼굴·이름 등 개인을 알아볼 수 있는 정보는 일절 노출하지 않습니다.</p></div>
+      </article>
+      <article class="check reveal" style="background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.13)">
+        <span class="n">05</span>
+        <div><h3 style="color:#fff">광고 심의 대상 사전 확인</h3><p style="color:rgba(255,255,255,.66)">심의가 필요한 매체·표현인지 업로드 전에 확인하고, 병원과 기준을 공유합니다.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BOARD (INSIGHTS & NEWS) ================= -->
+<section class="section section--soft" id="board" aria-labelledby="boardTitle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="pip"></span> 인사이트 &amp; 현장 뉴스</span>
+      <h2 class="section-title" id="boardTitle">직접 찍고, 직접 키워 본<br>병원 마케팅 이야기</h2>
+      <p class="section-lead">흰고래프로덕션의 실제 촬영 현장 소식과<br>병원 마케팅·AI 노출 노하우를 정리해 올립니다.</p>
+    </div>
+
+    <div class="board-grid" id="boardGrid">
+      <article class="post-card reveal" data-cat="news" data-post="0" tabindex="0">
+        <img class="post-thumb" src="images/post-drone.png" alt="노원구 드론 촬영 승인 현장 뉴스">
+        <div class="post-meta">
+          <span class="post-cat is-news">현장 뉴스</span>
+          <time datetime="2026-12-12">2026.12.12</time>
+        </div>
+        <h3>노원구 사전 드론 촬영 승인 완료, 병원 홍보도 하늘에서 담습니다</h3>
+        <p>국가자격증 보유와 관할 구청 사전 비행·촬영 허가까지.<br>안전을 기본으로 병원의 입지와 규모를 한눈에 담는 드론 로케 현장 소식입니다.</p>
+        <span class="post-more">글 읽기 →</span>
+      </article>
+
+      <article class="post-card reveal" data-cat="guide" data-post="1" tabindex="0">
+        <img class="post-thumb" src="images/post-315m.png" alt="치과 릴스 315.9만 뷰 돌파 사례">
+        <div class="post-meta">
+          <span class="post-cat">콘텐츠 인사이트</span>
+          <time datetime="2026-12-12">2026.12.12</time>
+        </div>
+        <h3>치과 릴스 315.9만 뷰 돌파 — ‘양치 후 헹굼’이 터진 이유</h3>
+        <p>화려한 장비 소개보다 환자가 매일 궁금해하는 질문 하나가 강합니다.<br>실제 치과 채널에서 315만 뷰를 만든 질문형 훅 구조를 짚어 봅니다.</p>
+        <span class="post-more">글 읽기 →</span>
+      </article>
+    </div>
+
+    <div class="board-actions reveal">
+      <button type="button" class="btn btn--navy" id="openBoardPageBtn">전체 게시판 보기 (4건) →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section" id="faq" aria-labelledby="faqTitle">
+  <div class="wrap">
+    <div class="section-head reveal" style="text-align:center;max-width:720px;margin-left:auto;margin-right:auto">
+      <span class="eyebrow"><span class="pip"></span> 자주 묻는 질문</span>
+      <h2 class="section-title" id="faqTitle">원장님들이 가장 많이<br>물어보시는 11가지</h2>
+    </div>
+
+    <div class="faq-wrap">
+      <p class="faq-group">콘텐츠 제작·운영</p>
+
+      <details class="faq reveal" open>
+        <summary><span class="q-mark">Q.</span><h3>병원 유튜브, 원장님이 매주 카메라 앞에 서야 하나요?</h3></summary>
+        <div class="a">아닙니다. 촬영은 <strong>월 1회, 1~2시간</strong>이면 충분합니다.<br>이 한 번의 촬영으로 롱폼 3편과 쇼츠·릴스·피드 40편 내외의 분량을 확보합니다.<br>편집·자막·업로드는 모두 흰고래프로덕션이 맡습니다.</div>
+      </details>
+
+      <details class="faq reveal">
+        <summary><span class="q-mark">Q.</span><h3>원고는 원장님이 직접 써야 하나요?</h3></summary>
+        <div class="a">아닙니다. <strong>사전 인터뷰</strong>로 원장님의 진료 철학과 실제 사례를 듣고, 대본과 콘티는 저희가 작성합니다.<br>촬영 당일에는 텔레프롬프터에 띄운 대본을 읽으시면 됩니다.<br>브이로그나 예능형 콘텐츠는 대본 없이 진행하는 등 기획에 따라 방식이 달라질 수 있습니다.</div>
+      </details>
+
+      <details class="faq reveal">
+        <summary><span class="q-mark">Q.</span><h3>지방에 있는 병원인데 촬영을 오시나요?</h3></summary>
+        <div class="a">네. 흰고래 프로덕션은 <strong>전국 출장 촬영</strong>이 가능합니다.<br>서울·수도권은 물론 광주·전남, 부산·경남, 대구·경북, 강원, 제주까지 일정에 맞춰 방문하며, 출장 조건은 상담 시 투명하게 안내드립니다.</div>
+      </details>
+
+      <details class="faq reveal">
+        <summary><span class="q-mark">Q.</span><h3>의료법에 걸리는 표현은 어떻게 처리하나요?</h3></summary>
+        <div class="a">대본 단계에서 <strong>의료법 제56조와 의료광고 심의 기준</strong>을 반영해 검수합니다.<br>최상급·보장·비교 표현은 사실 기반 표현으로 바꾸고, 치료 효과 과장과 부작용 미고지는 배제하며, 환자 사례는 동의와 익명 처리를 확인한 뒤 사용합니다.</div>
+      </details>
+
+      <details class="faq reveal">
+        <summary><span class="q-mark">Q.</span><h3>유튜브 조회수가 실제 예약으로 이어지게 하려면 어떻게 하나요?</h3></summary>
+        <div class="a">조회수보다 중요한 건 <strong>환자가 병원을 믿고 찾아오게 만드는 것</strong>입니다.<br>흰고래프로덕션은 원장님의 진료 설명을 유튜브뿐 아니라 인스타그램·네이버 블로그·홈페이지까지 여러 채널에 꾸준히 올립니다.<br>환자는 어느 채널에서든 같은 원장님, 같은 진료 설명을 반복해서 접하게 됩니다.<br><br>환자는 영상을 보며 원장님의 말투와 진료 철학을 먼저 겪어 봅니다.<br>처음 만나는 의사가 아니라 이미 신뢰가 쌓인 의사라서 상담에서 망설임이 적고, 치료 동의율도 높습니다.</div>
+      </details>
+
+      <details class="faq reveal">
+        <summary><span class="q-mark">Q.</span><h3>쇼츠와 롱폼 중 무엇부터 시작해야 하나요?</h3></summary>
+        <div class="a"><strong>롱폼부터 시작합니다.</strong> 원장님에 대한 신뢰는 짧은 영상보다 진료 철학과 설명을 충분히 담은 롱폼에서 생기기 때문입니다.<br>쇼츠는 그 롱폼에서 핵심 장면을 잘라 만들기 때문에, 롱폼 하나만 찍어도 쇼츠까지 함께 운영할 수 있습니다.<br><strong>유튜브 데뷔반</strong>에서 롱폼 1편을 먼저 받아보시고, 이후 월 1회 촬영으로 확장하시면 됩니다.</div>
+      </details>
+
+      <details class="faq reveal">
+        <summary><span class="q-mark">Q.</span><h3>병원 현장 콘텐츠도 만들어 주나요?</h3></summary>
+        <div class="a">네. <strong>대기실·진료실 QR 영상, 신환 웰컴 영상, 정기검진 리콜 안내, 보호자 설명용 영상, 자가진단 체크리스트, 스탭 채용 쇼츠</strong>까지 병원 안에서 쓰는 콘텐츠를 함께 제작합니다.</div>
+      </details>
+
+      <details class="faq reveal">
+        <summary><span class="q-mark">Q.</span><h3>AI로 만든 콘텐츠인가요?</h3></summary>
+        <div class="a">기획·의료법 검수·최종 편집 판단은 <strong>사람이</strong> 합니다.<br>AI는 자막 초안, 컷 편집 후보, 채널별 배포·예약 링크 세팅 같은 반복 작업을 줄이는 데 사용합니다.<br>원장님의 말투와 병원 색깔은 인터뷰와 촬영 원본을 기준으로 유지합니다.</div>
+      </details>
+
+      <details class="faq reveal">
+        <summary><span class="q-mark">Q.</span><h3>비용과 계약 기간은 어떻게 되나요?</h3></summary>
+        <div class="a">비용은 진료과목, 채널 수, 촬영 지역, 월 제작 편수, AI 추천 데이터 세팅 범위에 따라 달라지므로 <strong>무료 진단 후</strong> 병원 상황에 맞춰 안내드립니다.<br>계약은 월 단위로 시작할 수 있고, 최소 3개월은 운영해야 채널별 데이터가 쌓여 판단이 가능합니다.</div>
+      </details>
+
+      <p class="faq-group">AI 추천 세팅</p>
+
+      <details class="faq reveal">
+        <summary><span class="q-mark">Q.</span><h3>AI가 우리 병원을 추천하게 하려면 무엇부터 해야 하나요?</h3></summary>
+        <div class="a">먼저 <strong>네이버 플레이스·홈페이지·유튜브·인스타그램·블로그</strong> 등 채널마다 적힌 병원 이름, 주소, 진료시간, 전문의 표기, 보유 장비가 서로 같은지 대조하는 것부터 시작합니다.<br>표기가 어긋나면 AI는 그 병원을 확신하지 못합니다.<br><br>다음으로 전문의 자격·장비·치료 철학·자주 묻는 질문을 <strong>흰고래 독자 매뉴얼 기반 구조화 데이터</strong>로 정리해, AI가 인용할 수 있는 문장으로 남깁니다.<br>흰고래프로덕션은 <strong>무료 AI 노출 진단</strong>에서 채널별 병원 정보를 항목별로 점검해 드립니다.</div>
+      </details>
+
+      <details class="faq reveal">
+        <summary><span class="q-mark">Q.</span><h3>AI 추천은 돈을 내면 되는 자리인가요?</h3></summary>
+        <div class="a">아니요. AI 추천은 광고처럼 사는 자리가 아니라, <strong>여러 출처의 정보가 일치하고 구체적일 때 쌓이는 신뢰의 결과</strong>입니다.<br>최상급·과장 표현이나 출처마다 다른 정보는 오히려 신뢰도를 떨어뜨릴 수 있습니다.<br><br>병원이 지키는 진료 기준을 분명히 하고, 콘텐츠를 지속적으로 업데이트하는 병원이 오래 인용됩니다.</div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta" id="contact" aria-labelledby="ctaTitle">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--mint);background:rgba(37,224,181,.12);border-color:rgba(37,224,181,.32)"><span class="pip"></span> 지금 신청</span>
+    <h2 id="ctaTitle">우리 병원 무료 <span class="hl">AI 노출 진단</span> &amp;<br>유튜브 데뷔반 신청</h2>
+    <p class="lead">AI가 우리 병원을 추천하지 않는 이유, 진단 1장으로 먼저 확인하세요.<br>롱폼 1편도 함께 받아보시고 결과를 본 뒤 계속할지 결정하시면 됩니다.<br>상담부터 진단, 롱폼 기획·원고·촬영까지 모두 무료입니다.</p>
+
+    <ul class="cta-checks">
+      <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>AI가 읽는 병원 정보 일치 점검</li>
+      <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>우리 병원 맞춤 채널 방향 제안</li>
+      <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>유튜브 데뷔반: 롱폼 1편 기획·원고·촬영 무료 체험</li>
+    </ul>
+
+    <div class="contact-buttons">
+      <a class="btn btn--mint" href="tel:010-5840-6422">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 006.5 6.5L17 13l4 1.5v3A2.5 2.5 0 0118.5 20C10.5 20 4 13.5 4 5.5A2.5 2.5 0 016.5 3z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+        전화 상담 010-5840-6422
+      </a>
+      <a class="btn btn--ghost" href="https://www.instagram.com/wwhale_pd/" target="_blank" rel="noopener">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.9"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>
+        인스타그램 @wwhale_pd
+      </a>
+      <a class="btn btn--line" href="mailto:hello@whitewhale.kr?subject=%5B%ED%9D%B0%EA%B3%A0%EB%9E%98%20%ED%94%84%EB%A1%9C%EB%8D%95%EC%85%98%5D%20AI%20%EB%85%B8%EC%B6%9C%20%EC%A7%84%EB%8B%A8%20%EC%8B%A0%EC%B2%AD">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.9"/><path d="M3.5 7l8.5 6 8.5-6" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+        이메일 hello@whitewhale.kr
+      </a>
+    </div>
+
+    <p class="cta-fine">
+      전화 상담 평일 10:00–18:00 · 인스타그램 DM 상시 문의 (@wwhale_pd)
+    </p>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= DEDICATED BOARD PAGE ================= -->
+<section class="board-page" id="boardPage" aria-labelledby="boardPageTitle">
+  <div class="wrap">
+    <button type="button" class="board-back" id="closeBoardPageBtn">← 홈페이지로 돌아가기</button>
+    <div class="section-head" style="margin-bottom:28px">
+      <span class="eyebrow"><span class="pip"></span> WHITEWHALE BOARD</span>
+      <h2 class="section-title" id="boardPageTitle">인사이트 &amp; 현장 뉴스 게시판</h2>
+      <p class="section-lead">원하는 글을 누르시면 전체 내용을 바로 읽으실 수 있습니다.</p>
+    </div>
+
+    <div class="board-toolbar">
+      <div class="board-tabs" role="tablist" aria-label="게시판 카테고리">
+        <button type="button" class="board-tab is-active" data-cat="all" role="tab" aria-selected="true">전체</button>
+        <button type="button" class="board-tab" data-cat="news" role="tab" aria-selected="false">현장 뉴스</button>
+        <button type="button" class="board-tab" data-cat="ai" role="tab" aria-selected="false">AI 검색(AEO·GEO)</button>
+        <button type="button" class="board-tab" data-cat="guide" role="tab" aria-selected="false">콘텐츠·의료법</button>
+      </div>
+      <input type="search" class="board-search" id="boardSearch" placeholder="제목·내용 검색..." aria-label="게시글 검색">
+    </div>
+
+    <div class="board-list" id="boardList"></div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="흰고래 프로덕션 홈">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <rect width="48" height="48" rx="12" fill="#0B3157"/>
+            <path d="M8 27c0-7 6.5-12 15-12 7.6 0 13 3.6 15 9l8-5.5c-1.2 5-3.6 8.3-7.4 10.2C36 35.5 30 38 23 38c-8.4 0-15-4.4-15-11z" fill="#25E0B5"/>
+            <circle cx="18.2" cy="23.8" r="1.7" fill="#0B3157"/>
+          </svg>
+          <span>흰고래 프로덕션<small>White Whale Production</small></span>
+        </a>
+        <p>병·의원 원장님의 시간을 아끼고, 촬영 이후의 전환과 AI 추천 데이터까지 책임지는 병원 전용 파트너입니다. 전국 출장 촬영.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4>바로가기</h4>
+          <a href="#ai">AI 추천 세팅</a>
+          <a href="#compare">비교표</a>
+          <a href="#process">진행 과정</a>
+          <a href="#scope">서비스 범위</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="foot-col">
+          <h4>문의</h4>
+          <a href="tel:010-5840-6422">010-5840-6422</a>
+          <a href="https://www.instagram.com/wwhale_pd/" target="_blank" rel="noopener">인스타그램 @wwhale_pd</a>
+          <a href="mailto:hello@whitewhale.kr">hello@whitewhale.kr</a>
+          <span>평일 10:00–18:00</span>
+        </div>
+        <div class="foot-col">
+          <h4>서비스 지역</h4>
+          <span>서울 · 경기 · 인천</span>
+          <span>광주 · 전남 · 전북</span>
+          <span>부산 · 대구 · 경상</span>
+          <span>강원 · 충청 · 제주</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-info">
+      <!-- TODO: 사업자등록번호·주소 확정 시 아래 주석 해제 후 반영
+      <span>상호 흰고래 프로덕션 · 대표 ○○○ · 사업자등록번호 000-00-00000</span>
+      <span>주소 서울특별시 ○○구 ○○로 00</span>
+      -->
+      <span>상호 흰고래 프로덕션 · 전화 010-5840-6422 · 인스타그램 @wwhale_pd · 이메일 hello@whitewhale.kr</span>
+      <span>© 2026 흰고래 프로덕션. All rights reserved.</span>
+    </div>
+    <div class="foot-bottom">
+      <span>병·의원 유튜브 · 인스타그램 · 네이버 · AI 검색(AEO·GEO) 통합 운영</span>
+      <a href="#top">맨 위로 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<div class="post-modal" id="postModal" role="dialog" aria-modal="true" aria-labelledby="postModalTitle">
+  <div class="post-dialog">
+    <button type="button" class="post-close" id="postClose" aria-label="닫기">×</button>
+    <div class="post-meta" id="postModalMeta"></div>
+    <h3 id="postModalTitle"></h3>
+    <img class="post-dialog-img" id="postModalImg" src="" alt="" style="display:none">
+    <div class="post-body" id="postModalBody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // 헤더 스크롤 상태
+  var header = document.querySelector('.site-header');
+  var onScroll = function(){
+    if (window.scrollY > 8) header.classList.add('is-scrolled');
+    else header.classList.remove('is-scrolled');
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // 모바일 메뉴
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  if (toggle && links){
+    toggle.addEventListener('click', function(){
+      var open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    });
+    links.addEventListener('click', function(e){
+      if (e.target.tagName === 'A'){
+        links.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+        toggle.setAttribute('aria-label','메뉴 열기');
+      }
+    });
+  }
+
+  // 스크롤 등장 애니메이션
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.06});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // 게시판 필터 & 글 읽기 모달
+  var postsData = [
+    {
+      cat: "news",
+      catLabel: "현장 뉴스",
+      catClass: "is-news",
+      date: "2026.12.12",
+      img: "images/post-drone.png",
+      title: "노원구 사전 드론 촬영 승인 완료, 병원 홍보도 하늘에서 담습니다",
+      summary: "국가자격증 보유와 관할 구청 사전 비행·촬영 허가까지.<br>안전을 기본으로 병원의 입지와 규모를 한눈에 담는 드론 로케 현장 소식입니다.",
+      body: [
+        "흰고래프로덕션은 단순 실내 인터뷰를 넘어, 병원의 입지와 외관·접근성을 한눈에 보여줄 수 있는 <strong>드론 항공 촬영</strong>까지 직접 진행합니다.",
+        "도심 병원 촬영은 무작정 띄울 수 없습니다.<br>노원구 촬영 현장을 비롯해 매 출장마다 관할 구청·비행 승인 절차를 사전에 완료하고, <strong>드론 국가자격증 보유 촬영팀</strong>이 안전 기준에 맞춰 촬영합니다.",
+        "환자가 병원을 찾기 전 ‘어디에 있고 어떤 규모인지’ 직관적으로 이해할 수 있는 첫 3초 컷이 완성됩니다."
+      ]
+    },
+    {
+      cat: "guide",
+      catLabel: "콘텐츠 인사이트",
+      catClass: "",
+      pinned: true,
+      pinUntil: "2027-01-12",
+      date: "2026.12.12",
+      img: "images/post-315m.png",
+      title: "치과 릴스 315.9만 뷰 돌파 — ‘양치 후 헹굼’이 터진 이유",
+      summary: "화려한 장비 소개보다 환자가 매일 궁금해하는 질문 하나가 강합니다.<br>실제 치과 채널에서 315만 뷰를 만든 질문형 훅 구조를 짚어 봅니다.",
+      body: [
+        "전담 운영 중인 치과 채널에서 게시한 ‘양치 후 몇 번 헹궈야 할까?’ 숏폼이 <strong>단일 릴스 315.9만 뷰</strong>를 돌파했습니다.",
+        "비결은 어려운 의학 용어가 아니었습니다.<br>환자가 매일 겪는 사소한 궁금증을 첫 2초에 던지고, 원장님이 직접 명쾌하게 답해 주는 구조였습니다.",
+        "이처럼 실제 환자 질문에서 출발한 주제는 조회수뿐 아니라 ‘이 원장님 설명이 참 쉽다’는 신뢰로 이어집니다."
+      ]
+    },
+    {
+      cat: "ai",
+      catLabel: "AI 검색(AEO·GEO)",
+      catClass: "is-ai",
+      date: "2026.12.12",
+      img: "images/post-ai.png",
+      title: "AI가 우리 병원을 추천하게 만드는 3단계 데이터 구조",
+      summary: "광고비가 아니라 채널 간 정보 일치와 구체적인 기록이 AI의 선택을 바꿉니다.<br>매달 60여 편 콘텐츠와 독자 매뉴얼 구조화가 만나는 지점을 정리했습니다.",
+      body: [
+        "이제 환자는 검색창 대신 ChatGPT·Gemini·Claude에게 동네 병원을 묻습니다.<br>AI가 자신 있게 병원을 소개하려면 <strong>일치·구조화·축적</strong> 세 가지가 맞물려야 합니다.",
+        "1) 네이버 플레이스·홈페이지·유튜브·인스타그램·블로그의 병원명·진료시간·의료진·장비 표기를 하나로 맞춥니다.<br>2) 흰고래 독자 매뉴얼 기반 구조화 데이터로 AI가 인용하기 좋은 문장을 남깁니다.<br>3) 매달 60여 편의 콘텐츠를 꾸준히 쌓아 AI가 꺼내 쓸 근거를 늘립니다."
+      ]
+    },
+    {
+      cat: "guide",
+      catLabel: "콘텐츠·의료법",
+      catClass: "",
+      date: "2026.12.12",
+      img: "images/post-law.png",
+      title: "촬영 전·후로 끝내는 의료법 제56조 5대 검수 기준",
+      summary: "최상급·보장 표현 치환부터 부작용 고지, 환자 정보 비공개 원칙까지.<br>신고 걱정 없이 오래 쌓이는 병원 콘텐츠의 기본 기준입니다.",
+      body: [
+        "병원 콘텐츠는 업로드 후 삭제하는 방식이 가장 위험합니다.<br>흰고래프로덕션은 대본 단계와 편집 완료 후 두 번에 걸쳐 5대 기준을 확인합니다.",
+        "<strong>① 최상급·보장 표현 치환 ② 치료 효과 과장 배제 ③ 부작용·주의사항 고지 ④ 환자 정보 비공개 원칙 ⑤ 광고 심의 대상 사전 확인</strong>까지 체크한 뒤 게시하므로, 원장님이 안심하고 채널을 키울 수 있습니다."
+      ]
+    }
+  ];
+
+  var mainEl = document.getElementById('main');
+  var boardPageEl = document.getElementById('boardPage');
+  var boardListEl = document.getElementById('boardList');
+  var boardSearchEl = document.getElementById('boardSearch');
+  var openBoardBtn = document.getElementById('openBoardPageBtn');
+  var closeBoardBtn = document.getElementById('closeBoardPageBtn');
+  var currentCat = 'all';
+
+  var isPinnedNow = function(p){
+    if (!p.pinned) return false;
+    if (!p.pinUntil) return true;
+    var today = new Date().toISOString().slice(0, 10);
+    return today <= p.pinUntil;
+  };
+
+  var pinIconHtml = '<span class="pin-badge" title="상단 고정" aria-label="상단 고정"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 17v5M9 3h6l-1 5 3 3v2H7v-2l3-3-1-5z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+
+  var renderBoardPreview = function(){
+    var gridEl = document.getElementById('boardGrid');
+    if (!gridEl) return;
+    var sorted = postsData.map(function(p, idx){ return {p:p, idx:idx, pin:isPinnedNow(p)}; })
+      .sort(function(a, b){
+        if (a.pin !== b.pin) return a.pin ? -1 : 1;
+        return a.idx - b.idx;
+      })
+      .slice(0, 2);
+    gridEl.innerHTML = sorted.map(function(item){
+      var p = item.p;
+      var img = p.img ? '<img class="post-thumb" src="' + p.img + '" alt="' + p.title + '">' : '';
+      var pinBadge = item.pin ? pinIconHtml : '';
+      var summary = p.summary || '';
+      return '<article class="post-card" data-cat="' + p.cat + '" data-post="' + item.idx + '" tabindex="0">' +
+        img +
+        '<div class="post-meta">' +
+          '<div style="display:flex;align-items:center;gap:6px">' + pinBadge + '<span class="post-cat ' + p.catClass + '">' + p.catLabel + '</span></div>' +
+          '<time datetime="' + p.date.replace(/\./g, '-') + '">' + p.date + '</time>' +
+        '</div>' +
+        '<h3>' + p.title + '</h3>' +
+        '<p>' + summary + '</p>' +
+        '<span class="post-more">글 읽기 →</span>' +
+      '</article>';
+    }).join('');
+    gridEl.querySelectorAll('.post-card').forEach(function(card){
+      card.addEventListener('click', function(){ openPost(Number(card.getAttribute('data-post'))); });
+      card.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' '){
+          e.preventDefault();
+          openPost(Number(card.getAttribute('data-post')));
+        }
+      });
+    });
+  };
+
+  var renderBoardList = function(){
+    if (!boardListEl) return;
+    var q = (boardSearchEl && boardSearchEl.value || '').trim().toLowerCase();
+    var rows = postsData.map(function(p, idx){ return {p:p, idx:idx, pin:isPinnedNow(p)}; }).filter(function(item){
+      var matchCat = currentCat === 'all' || item.p.cat === currentCat;
+      var text = (item.p.title + ' ' + item.p.body.join(' ')).toLowerCase();
+      var matchQ = !q || text.indexOf(q) !== -1;
+      return matchCat && matchQ;
+    }).sort(function(a, b){
+      if (a.pin !== b.pin) return a.pin ? -1 : 1;
+      return a.idx - b.idx;
+    });
+    if (!rows.length){
+      boardListEl.innerHTML = '<div style="padding:36px;text-align:center;color:var(--muted)">조건에 맞는 게시글이 없습니다.</div>';
+      return;
+    }
+    boardListEl.innerHTML = rows.map(function(item){
+      var thumb = item.p.img ? '<img class="board-row-thumb" src="' + item.p.img + '" alt="">' : '';
+      var pinBadge = item.pin ? pinIconHtml : '';
+      return '<button type="button" class="board-row' + (item.pin ? ' is-pinned' : '') + '" data-post="' + item.idx + '">' +
+        '<div class="board-row-main">' +
+          thumb +
+          pinBadge +
+          '<span class="post-cat ' + item.p.catClass + '">' + item.p.catLabel + '</span>' +
+          '<span class="board-row-title">' + item.p.title + '</span>' +
+        '</div>' +
+        '<span class="board-row-date">' + item.p.date + ' →</span>' +
+      '</button>';
+    }).join('');
+    boardListEl.querySelectorAll('.board-row').forEach(function(row){
+      row.addEventListener('click', function(){ openPost(Number(row.getAttribute('data-post'))); });
+    });
+  };
+
+  var showBoardPage = function(){
+    if (!mainEl || !boardPageEl) return;
+    mainEl.style.display = 'none';
+    boardPageEl.classList.add('active');
+    renderBoardList();
+    window.scrollTo(0, 0);
+  };
+  var showHomePage = function(){
+    if (!mainEl || !boardPageEl) return;
+    boardPageEl.classList.remove('active');
+    mainEl.style.display = '';
+  };
+
+  renderBoardPreview();
+  if (openBoardBtn) openBoardBtn.addEventListener('click', showBoardPage);
+  if (closeBoardBtn) closeBoardBtn.addEventListener('click', function(){ showHomePage(); window.scrollTo(0, 0); });
+
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var href = a.getAttribute('href');
+      if (href === '#board'){
+        e.preventDefault();
+        showBoardPage();
+      } else if (boardPageEl && boardPageEl.classList.contains('active')){
+        showHomePage();
+      }
+    });
+  });
+
+  var tabs = document.querySelectorAll('#boardPage .board-tab');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      currentCat = tab.getAttribute('data-cat');
+      tabs.forEach(function(t){
+        var active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      renderBoardList();
+    });
+  });
+  if (boardSearchEl) boardSearchEl.addEventListener('input', renderBoardList);
+
+  var cards = document.querySelectorAll('.post-card');
+  var modal = document.getElementById('postModal');
+  var modalMeta = document.getElementById('postModalMeta');
+  var modalTitle = document.getElementById('postModalTitle');
+  var modalImg = document.getElementById('postModalImg');
+  var modalBody = document.getElementById('postModalBody');
+  var modalClose = document.getElementById('postClose');
+
+  var openPost = function(idx){
+    var p = postsData[idx];
+    if (!p || !modal) return;
+    modalMeta.innerHTML = '<span class="post-cat ' + p.catClass + '">' + p.catLabel + '</span><time>' + p.date + '</time>';
+    modalTitle.textContent = p.title;
+    if (modalImg){
+      if (p.img){
+        modalImg.src = p.img;
+        modalImg.alt = p.title;
+        modalImg.style.display = 'block';
+      } else {
+        modalImg.style.display = 'none';
+      }
+    }
+    modalBody.innerHTML = p.body.map(function(par){ return '<p>' + par + '</p>'; }).join('');
+    modal.classList.add('open');
+  };
+  cards.forEach(function(card){
+    card.addEventListener('click', function(){ openPost(Number(card.getAttribute('data-post'))); });
+    card.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        openPost(Number(card.getAttribute('data-post')));
+      }
+    });
+  });
+  if (modalClose && modal){
+    modalClose.addEventListener('click', function(){ modal.classList.remove('open'); });
+    modal.addEventListener('click', function(e){ if (e.target === modal) modal.classList.remove('open'); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') modal.classList.remove('open'); });
+  }
+
+  // FAQ: 한 번에 하나만 열기 (선택 사항)
+  var faqs = document.querySelectorAll('details.faq');
+  faqs.forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if (d.open){
+        faqs.forEach(function(o){ if (o !== d) o.open = false; });
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
