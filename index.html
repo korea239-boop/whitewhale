@@ -1240,18 +1240,7 @@ h2.section-title{
     </div>
 
     <div class="board-grid" id="boardGrid">
-      <article class="post-card reveal" data-cat="news" data-post="0" tabindex="0">
-        <img class="post-thumb" src="images/post-drone.png" alt="노원구 드론 촬영 승인 현장 뉴스">
-        <div class="post-meta">
-          <span class="post-cat is-news">현장 뉴스</span>
-          <time datetime="2026-12-12">2026.12.12</time>
-        </div>
-        <h3>노원구 사전 드론 촬영 승인 완료, 병원 홍보도 하늘에서 담습니다</h3>
-        <p>국가자격증 보유와 관할 구청 사전 비행·촬영 허가까지.<br>안전을 기본으로 병원의 입지와 규모를 한눈에 담는 드론 로케 현장 소식입니다.</p>
-        <span class="post-more">글 읽기 →</span>
-      </article>
-
-      <article class="post-card reveal" data-cat="guide" data-post="1" tabindex="0">
+      <article class="post-card reveal" data-cat="guide" data-post="2" tabindex="0">
         <img class="post-thumb" src="images/post-315m.png" alt="치과 릴스 315.9만 뷰 돌파 사례">
         <div class="post-meta">
           <span class="post-cat">콘텐츠 인사이트</span>
@@ -1261,10 +1250,21 @@ h2.section-title{
         <p>화려한 장비 소개보다 환자가 매일 궁금해하는 질문 하나가 강합니다.<br>실제 치과 채널에서 315만 뷰를 만든 질문형 훅 구조를 짚어 봅니다.</p>
         <span class="post-more">글 읽기 →</span>
       </article>
+
+      <article class="post-card reveal" data-cat="ai" data-post="0" tabindex="0">
+        <img class="post-thumb" src="images/post-ai.png" alt="병원 마케팅, 병원 유튜브 한 번으로 AI 검색까지 묶는 법">
+        <div class="post-meta">
+          <span class="post-cat is-ai">AI 검색(AEO·GEO)</span>
+          <time datetime="2026-12-18">2026.12.18</time>
+        </div>
+        <h3>병원 마케팅, 병원 유튜브 한 번으로 AI 검색까지 묶는 법</h3>
+        <p>병원 마케팅은 채널을 늘리는 일이 아니라 한 번 찍은 것을 어디까지 쓰느냐의 문제입니다.<br>월 1회 2시간 촬영으로 4대 채널과 AI 검색(AEO·GEO)을 한 번에 묶는 세 가지 방법을 정리했습니다.</p>
+        <span class="post-more">글 읽기 →</span>
+      </article>
     </div>
 
     <div class="board-actions reveal">
-      <button type="button" class="btn btn--navy" id="openBoardPageBtn">전체 게시판 보기 (4건) →</button>
+      <button type="button" class="btn btn--navy" id="openBoardPageBtn">전체 게시판 보기 (5건) →</button>
     </div>
   </div>
 </section>
@@ -1524,6 +1524,22 @@ h2.section-title{
 
   // 게시판 필터 & 글 읽기 모달
   var postsData = [
+    {
+      cat: "ai",
+      catLabel: "AI 검색(AEO·GEO)",
+      catClass: "is-ai",
+      date: "2026.12.18",
+      img: "images/post-ai.png",
+      title: "병원 마케팅, 병원 유튜브 한 번으로 AI 검색까지 묶는 법",
+      summary: "병원 마케팅은 채널을 늘리는 일이 아니라 한 번 찍은 것을 어디까지 쓰느냐의 문제입니다.<br>월 1회 2시간 촬영으로 4대 채널과 AI 검색(AEO·GEO)을 한 번에 묶는 세 가지 방법을 정리했습니다.",
+      body: [
+        "요즘 환자는 검색창보다 ChatGPT·Gemini 같은 AI에게 먼저 동네 병원을 묻습니다.<br>AI는 광고비가 아니라 온라인에 남아 있는 병원 정보로 답을 고르므로, 유튜브·인스타그램·네이버 블로그·홈페이지를 <strong>같은 기준</strong>으로 맞추는 데서 시작합니다.",
+        "<strong>병원 AI 검색(AEO·GEO) 대응은 일치·구조화·축적 3단계</strong>로 진행됩니다.<br>AEO는 답변 엔진 최적화, GEO는 생성형 엔진 최적화로, AI가 병원 정보를 정확히 이해하고 인용할 수 있게 준비하는 작업입니다.<br>먼저 네이버 플레이스·홈페이지·유튜브·인스타그램·블로그에 적힌 병원명·진료시간·의료진·장비 표기를 하나로 맞춥니다.",
+        "다음은 구조화와 축적입니다.<br>누가, 어떤 진료를, 어떤 기준으로 하는지를 흰고래 독자 매뉴얼 기반 구조화 데이터로 정리하고, 과장된 표현보다 확인 가능한 기본 정보와 콘텐츠를 꾸준히 쌓아 AI가 인용하기 좋은 근거를 남깁니다.",
+        "콘텐츠는 <strong>월 1회 1~2시간 촬영</strong>으로 충분합니다.<br>유튜브 롱폼 1편을 중심으로 쇼츠·릴스·피드 12~15편, 네이버 블로그·홈페이지 게시물 6~7편 등 20여 편의 콘텐츠로 나눠 씁니다.<br>KBS·MBC 지상파 20년 제작진이 기획·촬영을 맡고, 대본 단계부터 의료법 제56조 기준으로 최상급·보장·비교 표현을 먼저 걸러 냅니다.",
+        "모든 채널이 도착하는 곳은 <strong>공식 홈페이지</strong>입니다.<br>원장님은 ① 촬영 하루 2시간 ② 환자가 자주 묻는 질문 목록 ③ 바뀌지 않는 병원 기본 정보(진료시간·장비) 세 가지만 준비하시면 됩니다.<br>전체 원문은 흰고래 프로덕션 네이버 블로그(<a href='https://blog.naver.com/wwhale_0601/224521894518' target='_blank' rel='noopener'>blog.naver.com/wwhale_0601/224521894518</a>)에서 보실 수 있습니다."
+      ]
+    },
     {
       cat: "news",
       catLabel: "현장 뉴스",
