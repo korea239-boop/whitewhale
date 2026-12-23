@@ -1245,7 +1245,7 @@ h2.section-title{
     </div>
 
     <div class="board-grid" id="boardGrid">
-      <article class="post-card reveal" data-cat="guide" data-post="2" tabindex="0">
+      <article class="post-card reveal" data-cat="guide" data-post="3" tabindex="0">
         <img class="post-thumb" src="images/post-315m.png" alt="치과 릴스 315.9만 뷰 돌파 사례">
         <div class="post-meta">
           <span class="post-cat">콘텐츠 인사이트</span>
@@ -1256,20 +1256,20 @@ h2.section-title{
         <span class="post-more">글 읽기 →</span>
       </article>
 
-      <article class="post-card reveal" data-cat="ai" data-post="0" tabindex="0">
-        <img class="post-thumb" src="images/post-ai.png" alt="병원 마케팅, 병원 유튜브 한 번으로 AI 검색까지 묶는 법">
+      <article class="post-card reveal" data-cat="guide" data-post="0" tabindex="0">
+        <img class="post-thumb" src="images/post-ai.png" alt="치과 유튜브, 12월~1월 환자가 찾는 급상승 검색어 5개">
         <div class="post-meta">
-          <span class="post-cat is-ai">AI 검색(AEO·GEO)</span>
-          <time datetime="2026-12-18">2026.12.18</time>
+          <span class="post-cat">콘텐츠 인사이트</span>
+          <time datetime="2026-12-23">2026.12.23</time>
         </div>
-        <h3>병원 마케팅, 병원 유튜브 한 번으로 AI 검색까지 묶는 법</h3>
-        <p>병원 마케팅은 채널을 늘리는 일이 아니라 한 번 찍은 것을 어디까지 쓰느냐의 문제입니다.<br>월 1회 2시간 촬영으로 4대 채널과 AI 검색(AEO·GEO)을 한 번에 묶는 세 가지 방법을 정리했습니다.</p>
+        <h3>치과 유튜브, 12월~1월 환자가 찾는 급상승 검색어 5개</h3>
+        <p>12월~1월 치과 검색은 계절이 아니라 날짜와 정책 일정이 움직입니다.<br>네이버 데이터랩 실측 기준, 환자가 지금 찾는 급상승 검색어 5개와 이번 주 촬영 키워드 3선을 정리했습니다.</p>
         <span class="post-more">글 읽기 →</span>
       </article>
     </div>
 
     <div class="board-actions reveal">
-      <button type="button" class="btn btn--navy" id="openBoardPageBtn">전체 게시판 보기 (5건) →</button>
+      <button type="button" class="btn btn--navy" id="openBoardPageBtn">전체 게시판 보기 (6건) →</button>
     </div>
   </div>
 </section>
@@ -1529,6 +1529,24 @@ h2.section-title{
 
   // 게시판 필터 & 글 읽기 모달
   var postsData = [
+    {
+      cat: "guide",
+      catLabel: "콘텐츠 인사이트",
+      catClass: "",
+      date: "2026.12.23",
+      img: "images/post-ai.png",
+      title: "치과 유튜브, 12월~1월 환자가 찾는 급상승 검색어 5개",
+      summary: "12월~1월 치과 검색은 계절이 아니라 날짜와 정책 일정이 움직입니다.<br>네이버 데이터랩 실측 기준, 환자가 지금 찾는 급상승 검색어 5개와 이번 주 촬영 키워드 3선을 정리했습니다.",
+      body: [
+        "연말 치과 진료실에서는 ‘스케일링은 올해 안에 받으셔야 해요’라는 말에 환자가 ‘벌써 12월이에요?’ 하고 놀라는 장면이 자주 나옵니다.<br>치과 유튜브를 준비하시는 원장님이라면 이 시기에 꼭 짚어야 할 검색어가 있습니다.<br>네이버 데이터랩과 검색광고 실측값으로 <strong>12월~1월 치과 급상승 검색어 5개</strong>를 정리했습니다.",
+        "12월~1월 치과는 계절이 아니라 <strong>날짜가 검색을 움직입니다</strong>.<br>연말 스케일링 재원 리셋, 12월 31일 결제분까지 인정되는 의료비 세액공제, 2027년 1월부터 달라지는 급여 기준이 한꺼번에 겹치기 때문입니다.<br>환자가 직접 검색하는 단어도 단순한 ‘치과’나 ‘치료’보다 이 일정의 이름인 경우가 많습니다.<br>그래서 치과 유튜브 제목과 첫 대사에도 그대로 쓸 수 있는 단어로 접근하는 편이 검색에 더 잘 잡힙니다.",
+        "첫 번째는 <strong>연말 스케일링</strong>입니다.<br>건강보험 스케일링은 12월 31일에 한 해 기준이 끝나기 때문에 12월 계절지수가 1.28로 연중 가장 높습니다.<br>만 19세 이상 연 1회 기준이라는 점은 건강보험공단 안내로 확인하실 수 있습니다.",
+        "두 번째는 <strong>치과 의료비 세액공제</strong>, 세 번째는 <strong>겨울방학 사랑니</strong>입니다.<br>세액공제는 진료받은 해가 아니라 ‘결제한 해’ 기준이어서 12월 31일까지 결제하면 2026년 귀속으로 인정됩니다. 총급여 3% 초과분의 15%가 공제되고, 미백·심미 라미네이트는 제외됩니다.<br>사랑니 검색은 2026년 1월이 상대값 42.3으로 연중 가장 높았고, 사랑니발치통증은 월 3,380회 검색됩니다.",
+        "네 번째는 <strong>영구치 레진 급여 확대</strong>, 다섯 번째는 <strong>완전 무치악 임플란트 급여 확대</strong>입니다.<br>영구치 레진은 만 12세에서 13세까지 확대될 예정이며 대상은 약 14만 명입니다.<br>완전 무치악 임플란트는 만 65세 이상 2개까지 보험 적용이 추진되고 있습니다.(연 7만 명, 1인당 약 228만 원 경감·복지부 추산)<br>다만 영구치 레진은 영구치 충치 치료만 해당하고, 완전틀니를 받은 지 7년이 안 된 분은 임플란트 급여 대상에서 빠집니다.<br>두 항목 모두 시행 전 공고가 남아 있으니 ‘확정됐다’고 단정하기보다 시행 시기와 대상 기준을 확인해 주는 편이 안전합니다.",
+        "이번 주 치과 유튜브 촬영 키워드 3선은 <strong>연말 스케일링</strong>(12월 31일이 지나면 연 1회 혜택 소멸), <strong>치과 의료비 세액공제</strong>(12월 31일 결제분까지, 공제율 15%), <strong>겨울방학 사랑니</strong>(1월 상대값 42.3, 연중 가장 높음)입니다.<br>세 개 중 하나만 골라도 이번 주 촬영은 충분합니다.<br>원장님 진료 설명에 이 단어들을 자연스럽게 녹이고, 제목과 첫 3초 대사에 그대로 넣어 보세요.",
+        "치과 유튜브는 많이 찍는 것보다 <strong>환자가 지금 찾는 단어로 시작</strong>하는 편이 오래 남습니다.<br>※ 데이터 출처: 네이버 데이터랩·검색광고 실측값 기준이며, 내년 1월 급여 확대 항목은 시행 전 공고에 따라 변경될 수 있습니다.<br>전체 원문은 흰고래 프로덕션 네이버 블로그(<a href='https://blog.naver.com/wwhale_0601/224527822614' target='_blank' rel='noopener'>blog.naver.com/wwhale_0601/224527822614</a>)에서 보실 수 있습니다."
+      ]
+    },
     {
       cat: "ai",
       catLabel: "AI 검색(AEO·GEO)",
