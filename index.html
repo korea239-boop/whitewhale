@@ -637,6 +637,8 @@ h2.section-title{
 .post-card p{font-size:.92rem;line-height:1.65;color:var(--ink-soft);flex:1}
 .post-thumb{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#F5F7FA}
 .board-row-thumb{width:54px;height:54px;object-fit:cover;border-radius:10px;border:1px solid var(--line);flex-shrink:0}
+/* 세로형 블로그 대표 이미지(966×1717)는 카드 제목이 잘리지 않도록 위쪽 기준으로 크롭 */
+.post-thumb[src*="images/blog-"][src$=".png"],.board-row-thumb[src*="images/blog-"][src$=".png"]{object-position:50% 24%}
 .post-dialog-img{width:100%;max-height:360px;object-fit:contain;border-radius:12px;margin:14px 0 18px;background:#F5F7FA;border:1px solid var(--line)}
 .post-more{font-size:.84rem;font-weight:700;color:var(--mint-deep);display:inline-flex;align-items:center;gap:5px}
 
