@@ -19,11 +19,11 @@
 
 ## 홈페이지 주요 메뉴
 
-- AI 검색 최적화: https://wwhalepd.kr/#ai
-- 병원 마케팅 비교: https://wwhalepd.kr/#compare
 - 병원 영상 제작: https://wwhalepd.kr/#process
-- 병원 유튜브·인스타: https://wwhalepd.kr/#scope
-- 흰고래 뉴스: https://wwhalepd.kr/#board
+- 병원 마케팅: https://wwhalepd.kr/#compare
+- 무료 AI 진단: https://wwhalepd.kr/#contact
+- AI 검색 최적화: https://wwhalepd.kr/#ai
+- 포트폴리오: https://wwhalepd.kr/#board
 - 자주 묻는 질문: https://wwhalepd.kr/#faq
 
 ## 시작 프로그램
@@ -32,3 +32,14 @@
 - 전화 상담: 010-5840-6422 (평일 10:00–18:00)
 - 카카오톡 1:1 상담: https://open.kakao.com/o/srg3Aw0i
 - 인스타그램 DM: https://www.instagram.com/wwhale_pd/
+
+## 최신 인사이트 / 웹블로그
+
+- [한의원 유튜브, 12월~1월 환자가 먼저 찾는 겨울 검색어 5개](https://wwhalepd.kr/blog/224527823898.html) — 2026-12-25
+- [피부과 유튜브, 12월~1월 환자가 찾는 급상승 검색어 5개](https://wwhalepd.kr/blog/224527823009.html) — 2026-12-24
+- [치과 유튜브, 12월~1월 환자가 찾는 급상승 검색어 5개](https://wwhalepd.kr/blog/224527822614.html) — 2026-12-23
+- [병원 마케팅, 병원 유튜브 한 번으로 AI 검색까지 묶는 법](https://wwhalepd.kr/blog/224521894518.html) — 2026-12-18
+- [노원구 사전 드론 촬영 승인 완료, 병원 홍보도 하늘에서 담습니다](https://wwhalepd.kr/blog/post-drone.html) — 2026-12-12
+- [치과 릴스 315.9만 뷰 돌파 — ‘양치 후 헹굼’이 터진 이유](https://wwhalepd.kr/blog/post-315m.html) — 2026-12-12
+- [AI가 우리 병원을 추천하게 만드는 3단계 데이터 구조](https://wwhalepd.kr/blog/post-ai.html) — 2026-12-12
+- [촬영 전·후로 끝내는 의료법 제56조 5대 검수 기준](https://wwhalepd.kr/blog/post-law.html) — 2026-12-12
