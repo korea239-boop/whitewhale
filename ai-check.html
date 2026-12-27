@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>무료 AI 검색 노출 진단 | ChatGPT·Gemini에 우리 병원이 나올까? | 흰고래 프로덕션</title>
+<meta name="description" content="병원 이름·진료과·지역만 넣으면 ChatGPT와 Gemini에 환자처럼 18번 물어보고, 우리 병원이 몇 번 나왔는지 그 자리에서 보여드립니다. 흰고래 프로덕션의 무료 AI 검색 노출 진단.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://wwhalepd.kr/ai-check.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="흰고래 프로덕션">
+<meta property="og:title" content="무료 AI 검색 노출 진단 | ChatGPT·Gemini에 우리 병원이 나올까?">
+<meta property="og:description" content="병원 이름·진료과·지역만 넣으면 ChatGPT와 Gemini에 환자처럼 18번 물어보고, 우리 병원이 몇 번 나왔는지 바로 보여드립니다.">
+<meta property="og:url" content="https://wwhalepd.kr/ai-check.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#041A2F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23041A2F'/%3E%3Cpath d='M8 27c0-7 6.5-12 15-12 7.6 0 13 3.6 15 9l8-5.5c-1.2 5-3.6 8.3-7.4 10.2C36 35.5 30 38 23 38c-8.4 0-15-4.4-15-11z' fill='%2325E0B5'/%3E%3Ccircle cx='18' cy='24' r='1.8' fill='%23041A2F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* ==========================================================================
+   흰고래 프로덕션 — AI 검색 노출 진단 페이지 (ai-check.html)
+   - wwhalepd.kr(홈페이지)와 같은 색·폰트·헤더/푸터 사용
+   - CSS 중첩(nesting) 없이 평탄한 선택자만 사용 (구형 Safari·인앱 브라우저 대응)
+   - 페이지 전용 스타일은 모두 .wchk 안쪽으로 한정
+   ========================================================================== */
+:root{
+  --navy-900:#041A2F;--navy-800:#07253F;--navy-700:#0B3157;--navy-600:#14456F;
+  --mint:#25E0B5;--mint-strong:#00C79A;--mint-deep:#0A9C7C;--mint-soft:#E7FBF5;
+  --ink:#0B2237;--muted:#5A7184;--line:#E1EAF1;--bg-soft:#F4F8FB;--white:#FFFFFF;
+  --radius:18px;--max:1160px;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--ink);background:#fff;font-size:17px;line-height:1.72;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+p{margin:0}
+strong{font-weight:700}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--mint-strong);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--navy-900);color:#fff;padding:12px 18px;z-index:200;border-radius:0 0 10px 0}
+.skip:focus{left:0}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* ---------- Header (홈페이지와 동일) ---------- */
+.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:74px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em;font-size:1.06rem}
+.brand svg{width:38px;height:38px;flex:none}
+.brand small{display:block;font-size:.62rem;font-weight:600;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;line-height:1.2}
+.nav-links{display:flex;align-items:center;gap:26px;font-size:.94rem;font-weight:600;color:#2A4258}
+.nav-links a{padding:6px 0;position:relative;white-space:nowrap}
+.nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--mint-strong);transition:right .25s ease}
+.nav-links a:hover::after{right:0}
+.nav-ai{color:var(--mint-deep)}
+.nav-ai::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mint-strong);margin-right:7px;vertical-align:middle}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;background:var(--navy-900);color:#fff;font-weight:700;font-size:.92rem;padding:11px 20px;border-radius:999px;transition:transform .2s, background .2s;white-space:nowrap}
+.nav-cta:hover{background:var(--navy-700);transform:translateY(-1px)}
+.nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;align-items:center;justify-content:center;cursor:pointer}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--ink);position:relative;transition:.25s}
+.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:var(--ink);transition:.25s}
+.nav-toggle span::before{top:-6px}
+.nav-toggle span::after{top:6px}
+.nav-toggle[aria-expanded="true"] span{background:transparent}
+.nav-toggle[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+
+/* ---------- Footer (홈페이지와 동일) ---------- */
+.site-footer{background:#031323;color:rgba(255,255,255,.62);font-size:.86rem;padding:52px 0 34px}
+.site-footer .brand{color:#fff}
+.site-footer .brand small{color:rgba(255,255,255,.45)}
+.foot-top{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.09)}
+.foot-brand{display:flex;flex-direction:column;gap:10px;max-width:390px}
+.foot-brand p{line-height:1.7;font-size:.84rem}
+.foot-links{display:flex;gap:44px;flex-wrap:wrap}
+.foot-col h4{color:#fff;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px;font-weight:700}
+.foot-col a,.foot-col span{display:block;line-height:2;font-size:.85rem}
+.foot-col a:hover{color:var(--mint)}
+.foot-info{margin-top:26px;display:grid;gap:5px;font-size:.78rem;color:rgba(255,255,255,.42);line-height:1.8}
+.foot-bottom{margin-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.76rem;color:rgba(255,255,255,.34)}
+
+/* ==========================================================================
+   진단 페이지 전용 (.wchk)
+   ========================================================================== */
+.wchk{color:var(--ink)}
+.wchk .in{max-width:1208px;margin:auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.wchk h1,.wchk h2,.wchk h3,.wchk p,.wchk ul,.wchk ol,.wchk dl,.wchk dd{margin:0;padding:0}
+.wchk ul,.wchk ol{list-style:none}
+.wchk h1{font-size:clamp(27px,3.5vw,42px);line-height:1.26;font-weight:800;letter-spacing:-.03em}
+.wchk h2{font-size:clamp(26px,3vw,34px);line-height:1.34;font-weight:800;letter-spacing:-.02em}
+.wchk h3{font-size:18px;line-height:1.5;font-weight:800}
+.wchk .hl{white-space:nowrap;color:var(--mint);background:linear-gradient(transparent 72%,rgba(37,224,181,.24) 72%)}
+.wchk .dh{background:radial-gradient(900px 420px at 88% 0,rgba(37,224,181,.16),transparent 70%) var(--navy-900);color:#fff}
+.wchk .sec{padding-block:clamp(52px,7vw,92px)}
+.wchk .lead{color:#C4D1DC;margin-top:18px;max-width:34em}
+.wchk .wbtn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 28px;border:0;border-radius:999px;background:var(--mint);color:var(--navy-900);font:inherit;font-weight:800;text-decoration:none;cursor:pointer;text-align:center}
+.wchk .wbtn:hover{background:#4BEBC6}
+.wchk .wbtn:disabled{opacity:.55;cursor:default}
+.wchk .wbtn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.wchk .wbtn.line:hover{background:rgba(255,255,255,.08)}
+.wchk .wbtn.dk{background:var(--navy-900);color:#fff}
+.wchk .wbtn.text{background:none;color:inherit;padding:10px 0;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.wchk label{display:block;font-size:15px;font-weight:700}
+.wchk input:not([type=checkbox]),.wchk select{display:block;width:100%;min-height:52px;margin-top:6px;padding:10px 15px;border:1.5px solid #C9D7E2;border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-weight:500}
+.wchk input::placeholder{color:#6D8293}
+.wchk .ask{margin-top:30px;background:#fff;color:var(--ink);border-radius:18px;padding:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:left}
+.wchk .ask .wide{grid-column:1/-1}
+.wchk .ask .wbtn{width:100%}
+.wchk .note{font-size:14px;color:var(--muted);line-height:1.6}
+.wchk .err{color:#B3261E;font-size:15px;font-weight:700;line-height:1.5}
+.wchk .ey{display:inline-flex;flex-wrap:wrap;gap:4px 16px;padding:8px 18px;border-radius:20px;border:1px solid rgba(37,224,181,.35);background:rgba(37,224,181,.12);color:var(--mint);font-size:15px;font-weight:700;margin-bottom:22px}
+.wchk .acts2{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.wchk .key{font-size:14px;color:#B9C8D4;margin-top:10px}
+.wchk .ask h2{font-size:22px}
+.wchk .ask h2+p{margin-top:4px;color:#31495D;font-size:16px;line-height:1.55}
+
+/* 진행 화면 */
+.wchk .run{max-width:680px;margin:auto}
+.wchk .bar{height:10px;border-radius:9px;background:rgba(255,255,255,.14);margin:28px 0 22px;overflow:hidden}
+.wchk .bar i{display:block;height:100%;width:0;border-radius:9px;background:var(--mint);transition:width .35s}
+.wchk .run li{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.12);color:#8FA3B3;display:flex;justify-content:space-between;gap:16px}
+.wchk .run li.ok{color:#fff}
+.wchk .run li em{font-style:normal;font-weight:700;color:var(--mint);flex:none}
+
+/* 결과 */
+.wchk .res{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;margin-top:36px}
+.wchk .box{background:var(--navy-800);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:clamp(20px,2.6vw,30px);min-width:0}
+.wchk .left{display:grid;gap:22px;align-content:start}
+.wchk .row{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:14px;align-items:center;padding-block:15px;border-bottom:1px solid rgba(255,255,255,.1)}
+.wchk .row:last-of-type{border:0}
+.wchk .dots{display:flex;flex-wrap:wrap;gap:8px}
+.wchk .dots i{width:24px;height:24px;border-radius:50%;border:2px solid #56718A}
+.wchk .dots i.on{background:var(--mint);border-color:var(--mint)}
+.wchk .row strong{font-size:20px;white-space:nowrap}
+.wchk .cmp{margin-top:16px;display:grid;gap:18px}
+.wchk .cmp p{display:flex;justify-content:space-between;font-weight:700}
+.wchk .cmp .t{height:16px;border-radius:9px;background:rgba(255,255,255,.1);margin-top:7px}
+.wchk .cmp .t i{display:block;height:100%;border-radius:9px;background:#8BA3B6}
+.wchk .cmp .me i{background:var(--mint)}
+.wchk .rankbox{border:2px solid var(--mint)}
+.wchk .rankbox h3{display:inline-block;background:var(--mint);color:var(--navy-900);border-radius:999px;padding:7px 18px}
+.wchk .rankbox .cmp{margin-top:20px;font-size:18px}
+.wchk .rankbox .t{background:rgba(255,255,255,.16)}
+.wchk .rankbox .t i{background:#B9CBD9}
+.wchk .rankbox .me{background:var(--mint);color:var(--navy-900);border-radius:16px;padding:14px 18px 18px;margin-top:4px}
+.wchk .rankbox .me .t{background:rgba(4,26,47,.18)}
+.wchk .rankbox .me .t i{background:var(--navy-900)}
+.wchk .talk{display:grid;gap:14px;margin-top:16px;font-size:16px;line-height:1.7}
+.wchk .talk .bub{justify-self:end}
+.wchk .bub{align-self:flex-end;max-width:94%;background:var(--mint);color:var(--navy-900);font-weight:700;border-radius:16px 16px 4px 16px;padding:9px 13px}
+.wchk .say{background:#fff;color:var(--ink);border-radius:4px 16px 16px 16px;padding:18px 20px;white-space:pre-line;max-height:430px;overflow-y:auto}
+.wchk .src{font-size:12.5px;line-height:1.6;color:#B9C8D4;word-break:break-all}
+.wchk .src a{text-decoration:underline;text-underline-offset:2px}
+
+/* 미리보기 3카드 */
+.wchk .pre{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:clamp(14px,2vw,24px);margin-top:28px}
+.wchk .pre li{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-align:left}
+.wchk .pic{background:radial-gradient(260px 160px at 90% 0,rgba(37,224,181,.24),transparent 70%) var(--navy-900);color:#fff;height:212px;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:12px;font-size:14px;line-height:1.45}
+.wchk .pic .bub+.bub{background:#fff}
+.wchk .ask3{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;background:rgba(255,255,255,.09);border-radius:12px;padding:10px 13px;font-weight:700}
+.wchk .ask3 span{display:flex;gap:4px}
+.wchk .ask3 i{width:9px;height:9px;border-radius:50%;background:var(--mint)}
+.wchk .paper{background:#fff;color:var(--ink);border-radius:12px;padding:14px;display:grid;gap:9px}
+.wchk .paper i{height:8px;border-radius:9px;background:#D5E0E8}
+.wchk .paper i:nth-child(2){width:78%}
+.wchk .paper b{background:#C9F7EA;border-radius:7px;padding:4px 9px;display:flex;justify-content:space-between}
+.wchk .cnt{font-weight:800;font-size:19px;text-align:center}
+.wchk .cnt em{font-style:normal;color:var(--mint)}
+.wchk .pre .tx{padding:18px 20px 22px}
+.wchk .pre .tx p{margin-top:4px;color:#31495D;font-size:16px;line-height:1.6}
+.wchk .tot{font-size:clamp(20px,2.4vw,26px);font-weight:800;margin-top:14px;color:var(--mint-deep)}
+.wchk .qs{margin-top:22px;display:grid;gap:10px}
+.wchk .qs li{background:#fff;border:1px solid var(--line);border-radius:18px 18px 18px 5px;padding:12px 18px;font-weight:600;width:fit-content;max-width:100%;color:var(--ink)}
+.wchk .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:30px;color:var(--ink)}
+.wchk .steps li{border-top:3px solid var(--mint-strong);padding-top:18px}
+.wchk .steps p{color:#31495D;margin-top:6px}
+.wchk .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:30px}
+.wchk .three li{border-radius:18px;background:var(--navy-900);color:#fff;padding:clamp(22px,2.6vw,32px)}
+.wchk .three b{display:block;font-size:clamp(30px,3.6vw,44px);line-height:1.2;font-weight:800;letter-spacing:-.03em;color:var(--mint);margin-bottom:14px}
+.wchk .three p{color:#D3DEE7;margin-top:6px}
+.wchk .three .big{background:var(--mint);color:var(--navy-900)}
+.wchk .three .big b{color:var(--navy-900)}
+.wchk .three .big p{color:#0A3040}
+.wchk .one{margin-top:22px;border-radius:18px;background:var(--mint-soft);padding:20px clamp(20px,2.6vw,32px);font-size:clamp(18px,2vw,22px);font-weight:800;line-height:1.5;color:var(--ink)}
+
+/* 상세 진단표 신청 */
+.wchk .lock{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.wchk .lock li{padding:16px 0;border-bottom:1px solid var(--line)}
+.wchk .lock li span{display:block;color:var(--muted);font-size:16px}
+.wchk .form{background:var(--bg-soft);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,30px);display:grid;gap:16px;color:var(--ink)}
+.wchk .chk{display:flex;gap:12px;align-items:flex-start;font-weight:600;line-height:1.55}
+.wchk .chk input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--mint-deep)}
+.wchk .form .wbtn{background:var(--navy-900);color:#fff}
+.wchk .form .wbtn:hover{background:var(--navy-700)}
+
+/* 상세 진단표 본문 */
+.wchk .rep{display:grid;gap:clamp(44px,6vw,72px)}
+.wchk .rep table{width:100%;border-collapse:collapse;margin-top:18px}
+.wchk .rep th,.wchk .rep td{text-align:left;padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.wchk .rep th{white-space:nowrap;font-size:14px;color:var(--muted);font-weight:700}
+.wchk .rep td.n{font-weight:800;white-space:nowrap}
+.wchk .rep td.hit{color:var(--mint-deep)}
+.wchk .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
+.wchk details{border-bottom:1px solid var(--line)}
+.wchk summary{cursor:pointer;font-weight:700;padding:16px 0;min-height:44px}
+.wchk details p{white-space:pre-line;padding:0 0 12px;color:#31495D;max-width:42em}
+.wchk details .src{color:var(--muted);padding-bottom:16px}
+.wchk .rank{display:grid;gap:13px;margin-top:20px}
+.wchk .rank div{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3em;gap:12px;align-items:center;font-weight:700}
+.wchk .rank i{display:block;height:18px;border-radius:9px;background:#A9BCCB}
+.wchk .rank .me i{background:#00C79A}
+.wchk .rank .me{color:var(--mint-deep)}
+.wchk .rank span:last-child{text-align:right}
+.wchk .fix{counter-reset:f;margin-top:12px}
+.wchk .fix li{counter-increment:f;display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.wchk .fix li::before{content:counter(f);grid-row:1/3;width:40px;height:40px;border-radius:12px;background:var(--mint-soft);color:var(--mint-deep);font-weight:800;display:grid;place-items:center}
+.wchk .fix p{color:#31495D;grid-column:2}
+.wchk .cta{text-align:center}
+.wchk .cta .lead{margin-inline:auto}
+.wchk .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.wchk .how{background:var(--bg-soft)}
+
+/* ---------- 반응형 ---------- */
+@media (max-width:1150px){
+  .nav{gap:16px}
+  .nav-links{gap:14px;font-size:.84rem}
+}
+@media (max-width:1024px){
+  .nav{gap:16px}
+  .nav-links{gap:10px;font-size:.80rem}
+}
+@media (max-width:980px){
+  .nav-links{position:fixed;inset:74px 0 auto 0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:12px 24px 22px;border-bottom:1px solid var(--line);box-shadow:0 20px 30px rgba(4,26,47,.08);transform:translateY(-8px);opacity:0;pointer-events:none;transition:.22s}
+  .nav-links.open{transform:none;opacity:1;pointer-events:auto}
+  .nav-links a{padding:14px 0;border-bottom:1px solid var(--line);font-size:1rem}
+  .nav-links a::after{display:none}
+  .nav-toggle{display:inline-flex}
+  .nav-cta{display:none}
+}
+@media (max-width:860px){
+  .wchk .res,.wchk .lock,.wchk .two{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:820px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .foot-links{gap:30px}
+}
+@media (max-width:600px){
+  .wchk .steps,.wchk .three{grid-template-columns:minmax(0,1fr)}
+  .wchk .ask{padding:18px}
+  .wchk .row{grid-template-columns:minmax(0,1fr) auto}
+  .wchk .row .dots{grid-column:1/-1;grid-row:2}
+  .wchk .rep th,.wchk .rep td{padding:12px 6px;font-size:14px}
+  .wchk .rep th{font-size:13px;letter-spacing:-.03em}
+  .wchk .acts .wbtn,.wchk .acts2 .wbtn{width:100%}
+  .wchk .rank div{grid-template-columns:6.2em minmax(0,1fr) 2.6em}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .wchk .bar i{transition:none}
+  .wchk .wbtn:hover,.nav-cta:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<!-- ================= HEADER (홈페이지와 동일한 메뉴) ================= -->
+<header class="site-header" id="top">
+  <div class="wrap">
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="brand" href="/" aria-label="흰고래 프로덕션 홈">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#041A2F"/>
+          <ellipse cx="14.5" cy="9.2" rx="1.1" ry="1.8" fill="#25E0B5" transform="rotate(-15 14.5 9.2)"/>
+          <ellipse cx="18" cy="6.8" rx="1.2" ry="2.0" fill="#25E0B5" transform="rotate(-4 18 6.8)"/>
+          <ellipse cx="21.5" cy="8.6" rx="1.1" ry="1.8" fill="#25E0B5" transform="rotate(12 21.5 8.6)"/>
+          <path d="M22.8 16.0 C24.3 11.4 28.0 10.2 29.6 11.8 C29.9 13.8 29.2 15.2 28.2 16.6 Z" fill="#18B894"/>
+          <path d="M6.5 26.5 C6.5 18.2 12.6 14.8 21.0 15.0 C27.2 15.2 31.0 17.8 33.4 21.0 C37.0 17.2 41.6 15.2 44.5 17.0 C42.0 20.6 39.0 22.0 36.2 24.6 C39.5 26.6 43.0 30.2 44.5 34.2 C41.0 33.4 37.2 30.6 33.8 28.6 C31.0 35.6 24.0 39.6 15.5 39.2 C9.5 38.7 6.5 33.6 6.5 26.5 Z" fill="#25E0B5"/>
+          <path d="M12.5 32.2 C15.2 38.6 24.0 39.6 28.8 36.6 C31.5 34.6 32.2 30.6 31.0 27.6 C25.0 28.6 17.0 29.0 12.5 32.2 Z" fill="#E6FBF6"/>
+          <path d="M6.3 25.4 C7.7 27.2 9.2 27.4 10.6 26.0" fill="none" stroke="#041A2F" stroke-width="1.3" stroke-linecap="round"/>
+          <ellipse cx="13.4" cy="22.4" rx="2.1" ry="2.4" fill="#041A2F"/>
+          <circle cx="12.6" cy="21.5" r="0.8" fill="#FFFFFF"/>
+          <ellipse cx="9.9" cy="28.4" rx="1.6" ry="1.2" fill="#FFAAA6" opacity="0.88"/>
+        </svg>
+        <span>흰고래 프로덕션
+          <small>White Whale Production</small>
+        </span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="/#process">병원 영상 제작</a>
+        <a href="/#compare">병원 마케팅</a>
+        <a class="nav-ai" href="/#aiCheck">무료 AI 진단</a>
+        <a href="/#ai">AI 검색 최적화</a>
+        <a href="/#board">포트폴리오</a>
+        <a href="/#faq">자주 묻는 질문</a>
+      </div>
+      <!-- 홈페이지 입력칸(#aiCheck)으로 이동 — 홈페이지 헤더의 같은 버튼과 동일한 동작 -->
+      <a class="nav-cta" href="/#aiCheck">무료 AI 진단 신청</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="메뉴 열기">
+        <span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="wchk" id="main">
+
+<!-- ================= 시작 · 입력 ================= -->
+<section class="dh sec" id="vStart">
+  <div class="in" style="max-width:760px">
+    <h1>환자가 AI에게 물었을 때, <span class="hl">우리 병원</span>이 나올까요?</h1>
+    <p class="lead">ChatGPT와 Gemini에 환자처럼 직접 물어보고, 몇 번 나왔는지 바로 보여드립니다.</p>
+    <form class="ask" id="ask" novalidate>
+      <div class="wide"><h2>병원 정보를 넣어 주세요</h2><p>질문 3개를 ChatGPT와 Gemini에 3번씩, 모두 18번 묻습니다.</p></div>
+      <label for="fName">병원 이름<input id="fName" autocomplete="organization" maxlength="40" placeholder="예: 흰고래치과"></label>
+      <label for="fDept">진료과<select id="fDept"></select></label>
+      <label class="wide" for="fArea">지역<input id="fArea" maxlength="30" placeholder="예: 서울 강남구 역삼동"></label>
+      <p class="err wide" id="askErr" role="alert" hidden></p>
+      <button class="wbtn wide" type="submit">무료로 확인하기</button>
+      <p class="note wide">회원가입 없이 1~2분이면 결과가 나옵니다.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= 미리보기 3카드 ================= -->
+<section class="sec how" id="vPre">
+  <div class="in">
+    <h2>미리 정해둔 점수가 아닙니다.<br>그 자리에서 진짜로 물어봅니다</h2>
+    <ul class="pre">
+      <li><div class="pic"><span class="bub" id="pq0"></span><span class="bub" id="pq1"></span></div><div class="tx"><h3>환자 말투로 묻습니다</h3><p>병원 이름은 알려주지 않고, 지역과 진료과만으로 질문합니다.</p></div></li>
+      <li><div class="pic" aria-hidden="true"><div class="ask3">ChatGPT<span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="ask3">Gemini<span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div><div class="tx"><h3>AI 두 곳에 18번 묻습니다</h3><p>답이 매번 달라서, 질문 3개를 세 번씩 되풀이합니다.</p></div></li>
+      <li><div class="pic" aria-hidden="true"><div class="paper"><i></i><i></i><b><span>우리 병원</span><span>✓</span></b><i></i></div><p class="cnt">18번 중 <em>?</em>번</p></div><div class="tx"><h3>나온 횟수를 그대로 셉니다</h3><p>답변에 병원 이름이 나왔는지 하나씩 확인해서 보여드립니다.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 진행 · 결과 ================= -->
+<section class="dh sec" id="check" hidden>
+  <div class="in">
+    <div class="run" id="vRun" hidden aria-live="polite">
+      <h2 id="runT"></h2>
+      <div class="bar"><i id="runBar"></i></div>
+      <ul id="runL"></ul>
+      <p class="key">AI가 실제로 인터넷 검색을 거쳐 답할 때까지 보통 20~60초 정도 걸립니다. 창을 닫지 말고 잠시 기다려 주세요.</p>
+    </div>
+
+    <div id="vRes" hidden>
+      <h2 id="resT" tabindex="-1" style="outline:0"></h2>
+      <p class="lead" id="resS"></p>
+      <div class="res">
+        <div class="left">
+          <div class="box"><h3>AI별로 나온 횟수</h3><div id="rows"></div><p class="key">점 하나가 질문 한 번입니다. 채워진 점이 우리 병원이 나온 답변이에요.</p></div>
+          <div class="box rankbox"><h3>많이 추천된 병원과 우리 병원</h3><div class="cmp" id="cmp"></div><p class="key">AI 답변과 출처에 이름이 함께 등장한 다른 병원을 글자 규칙으로 자동 추출해 센 참고용 순위입니다. 실제 순위나 노출을 보장하지 않습니다.</p></div>
+        </div>
+        <div class="box"><h3 id="saT"></h3><div class="talk"><span class="bub" id="saQ"></span><div class="say" id="saA" tabindex="0"></div></div><div class="src" id="saSrc"></div><p class="key">AI가 실제로 답한 내용을 그대로 보여드립니다. 같은 질문을 직접 넣어 확인해 보세요. 답은 조금 다를 수 있습니다.</p></div>
+      </div>
+      <p class="key" id="stamp"></p>
+      <div class="acts2"><button class="wbtn" id="more" type="button">상세 진단표 받기</button><button class="wbtn text" id="again" type="button">다른 병원으로 다시 확인하기</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 왜 필요한가 ================= -->
+<section class="sec" id="vWhy" hidden>
+  <div class="in">
+    <h2>AI 검색에서 앞서려면 세 가지가 필요합니다</h2>
+    <ul class="three">
+      <li><b>전문가 세팅</b><h3>정확하게 읽히도록</h3><p>AI가 우리 병원을 헷갈리지 않게, 병원 정보를 전문가가 직접 맞춥니다.</p></li>
+      <li class="big"><b>월 60편</b><h3>압도적인 물량으로 선점</h3><p>AI가 읽을 콘텐츠를 다른 병원보다 먼저, 더 많이 쌓습니다.</p></li>
+      <li><b>매달 계속</b><h3>밀리지 않는 꾸준함</h3><p>한 번 올리고 끝내지 않습니다. 새 콘텐츠로 자리를 지킵니다.</p></li>
+    </ul>
+    <p class="one">원장님은 월 1회, 2시간 촬영만 하시면 됩니다. 나머지는 흰고래가 맡습니다.</p>
+    <p class="note" style="margin-top:14px">편수는 기획에 따라 조금 달라질 수 있으며, 특정 순위나 노출을 보장하지 않습니다.</p>
+  </div>
+</section>
+
+<!-- ================= 진단 방법 ================= -->
+<section class="sec how" id="vHow" hidden>
+  <div class="in">
+    <h2>진단은 이렇게 했습니다</h2>
+    <p class="tot" id="tot"></p>
+    <ul class="qs" id="asked"></ul>
+    <ul class="steps">
+      <li><h3>병원 이름을 알려주지 않았습니다</h3><p>이름을 넣으면 AI가 말할 수밖에 없습니다. 지역과 진료과만으로 환자처럼 물었습니다.</p></li>
+      <li><h3>같은 질문을 되풀이했습니다</h3><p>AI는 물을 때마다 답이 조금씩 다릅니다. 그래서 한 번의 답으로 단정하지 않습니다.</p></li>
+      <li><h3>나온 횟수만 그대로 셌습니다</h3><p>답을 받지 못한 항목은 추정해서 채우지 않고, 측정하지 못했다고 표시합니다.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 상세 진단표 신청 ================= -->
+<section class="sec" id="vLock" hidden>
+  <div class="in lock">
+    <div>
+      <h2>상세 진단표로 한눈에 확인하세요</h2>
+      <ul style="margin-top:20px">
+        <li><h3>AI가 실제로 한 답변</h3><span>질문마다 뭐라고 답했는지, 쓴 출처와 함께 그대로</span></li>
+        <li><h3>대신 추천된 병원</h3><span>어떤 병원 이름이 몇 번 나왔는지</span></li>
+        <li><h3>측정한 것만 그대로</h3><span>실제 검색을 거친 답변 수와 인용 출처 수를 추측 없이 표시</span></li>
+        <li><h3>고칠 순서</h3><span>무엇부터 손보면 되는지 순서대로</span></li>
+      </ul>
+    </div>
+    <form class="form" id="lead" novalidate>
+      <h3>상세 진단표 링크를 문자로 보내드립니다</h3>
+      <label for="lName">성함<input id="lName" autocomplete="name" maxlength="20"></label>
+      <label for="lTel">휴대폰 번호<input id="lTel" type="tel" inputmode="tel" autocomplete="tel" maxlength="14" placeholder="010-0000-0000"></label>
+      <label for="lSite">병원 홈페이지 주소 (선택)<input id="lSite" inputmode="url" maxlength="200"></label>
+      <label class="chk" for="lCall"><input type="checkbox" id="lCall"><span>전화 상담도 받고 싶습니다 (선택)</span></label>
+      <label class="chk" for="lOk"><input type="checkbox" id="lOk"><span>개인정보 수집·이용에 동의합니다 (필수)</span></label>
+      <p class="note">수집 항목: 성함, 휴대폰 번호, 홈페이지 주소. 목적: 진단표 문자 발송과 상담 안내. 보관: 수집일로부터 1년 뒤 파기. 동의하지 않으셔도 위의 기본 결과는 보실 수 있습니다.</p>
+      <p class="err" id="leadErr" role="alert" hidden></p>
+      <button class="wbtn" type="submit">상세 진단표 신청하기</button>
+    </form>
+    <div class="form" id="sent" hidden>
+      <h3 id="sentT" tabindex="-1" style="outline:0"></h3>
+      <p id="sentP"></p>
+      <a class="wbtn dk" id="sentLink" href="#">지금 바로 진단표 보기</a>
+      <p class="note">평일 10:00–18:00에 순서대로 확인합니다. 급하시면 카카오톡이나 전화로 말씀해 주세요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 상세 진단표 ================= -->
+<section class="sec" id="vRep" hidden>
+  <div class="in rep">
+    <div>
+      <h2 id="repT" tabindex="-1" style="outline:0"></h2>
+      <table><thead><tr><th>환자 질문</th><th>ChatGPT</th><th>Gemini</th></tr></thead><tbody id="qs"></tbody></table>
+    </div>
+    <div class="two">
+      <div><h2>AI가 실제로 한 답변</h2><div id="ans" style="margin-top:12px"></div></div>
+      <div><h2>함께 나온 다른 병원</h2><div class="rank" id="rank"></div><p class="note" style="margin-top:14px">AI 답변과 출처에 이름이 함께 등장한 병원을 글자 규칙으로 자동 추출해 센 참고용 목록입니다.</p></div>
+    </div>
+    <div class="two">
+      <div><h2>진단에서 확인한 것</h2><table><tbody id="why"></tbody></table></div>
+      <div><h2>이 순서로 고치세요</h2><ol class="fix" id="fix"></ol></div>
+    </div>
+    <div>
+      <h2>월 60편을 만들어도, 품질은 그대로입니다</h2>
+      <ul class="three">
+        <li class="big"><b>20년</b><h3>KBS·MBC 지상파 제작 경력</h3><p>방송을 만들어 온 제작진이 직접 기획하고 촬영합니다.</p></li>
+        <li><b>전편 검수</b><h3>의료법 기준으로 확인</h3><p>모든 콘텐츠를 내보내기 전에 표현을 하나하나 확인합니다.</p></li>
+        <li><b>한 팀 제작</b><h3>기획부터 편집까지</h3><p>양이 많아도 원장님의 말투와 진료 철학이 흐트러지지 않습니다.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="dh sec cta" id="vCta" hidden>
+  <div class="in">
+    <h2>우리 병원은 무엇부터 찍으면 될지<br>상담에서 알려드립니다</h2>
+    <p class="lead">기획부터 원고, 편집, 의료법 검수까지 흰고래가 맡습니다.</p>
+    <div class="acts"><a class="wbtn" href="https://open.kakao.com/o/srg3Aw0i" target="_blank" rel="noopener">카카오톡으로 상담하기</a><a class="wbtn line" href="tel:010-5840-6422">전화 010-5840-6422</a></div>
+    <p class="key">AI 답변은 각 서비스의 정책에 따라 달라지며, 특정 순위나 노출을 보장하지 않습니다.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER (홈페이지와 동일) ================= -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="/" aria-label="흰고래 프로덕션 홈">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <rect width="48" height="48" rx="12" fill="#0B3157"/>
+            <path d="M22.8 16.0 C24.3 11.4 28.0 10.2 29.6 11.8 C29.9 13.8 29.2 15.2 28.2 16.6 Z" fill="#18B894"/>
+            <path d="M6.5 26.5 C6.5 18.2 12.6 14.8 21.0 15.0 C27.2 15.2 31.0 17.8 33.4 21.0 C37.0 17.2 41.6 15.2 44.5 17.0 C42.0 20.6 39.0 22.0 36.2 24.6 C39.5 26.6 43.0 30.2 44.5 34.2 C41.0 33.4 37.2 30.6 33.8 28.6 C31.0 35.6 24.0 39.6 15.5 39.2 C9.5 38.7 6.5 33.6 6.5 26.5 Z" fill="#25E0B5"/>
+            <path d="M12.5 32.2 C15.2 38.6 24.0 39.6 28.8 36.6 C31.5 34.6 32.2 30.6 31.0 27.6 C25.0 28.6 17.0 29.0 12.5 32.2 Z" fill="#E6FBF6"/>
+            <ellipse cx="13.4" cy="22.4" rx="2.1" ry="2.4" fill="#0B3157"/>
+            <circle cx="12.6" cy="21.5" r="0.8" fill="#FFFFFF"/>
+          </svg>
+          <span>흰고래 프로덕션<small>White Whale Production</small></span>
+        </a>
+        <p>병원 마케팅 전문 콘텐츠 팀, 흰고래 프로덕션입니다. 월 1회 2시간 촬영으로 한 달 60개 병원 콘텐츠를 완성하고, 원장님 촬영 한 번으로 병원 유튜브, 인스타그램, 네이버 블로그, AI 검색 최적화(GEO)까지 원스톱으로 제작·관리해 드립니다.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4>바로가기</h4>
+          <a href="/#ai">AI 검색 최적화</a>
+          <a href="/#compare">병원 마케팅 비교</a>
+          <a href="/#process">병원 영상 제작</a>
+          <a href="/#faq">자주 묻는 질문</a>
+        </div>
+        <div class="foot-col">
+          <h4>문의</h4>
+          <a href="tel:010-5840-6422">010-5840-6422</a>
+          <a href="https://www.instagram.com/wwhale_pd/" target="_blank" rel="noopener">인스타그램 @wwhale_pd</a>
+          <a href="https://open.kakao.com/o/srg3Aw0i" target="_blank" rel="noopener">카카오톡 1:1 상담</a>
+          <span>평일 10:00–18:00</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot-info">
+      <span>상호 흰고래 프로덕션 · 사업자등록번호 474-47-01087 · 전화 010-5840-6422 · 인스타그램 @wwhale_pd · 이메일 lueble@naver.com</span>
+      <span>© 2026 흰고래 프로덕션. All rights reserved.</span>
+    </div>
+    <div class="foot-bottom">
+      <span>병·의원 유튜브 · 인스타그램 · 네이버 · AI 검색(AEO·GEO) 통합 운영</span>
+      <a href="#top">맨 위로 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* =====================================================================
+     ★ Cloudflare Worker 배포 후, 이 한 줄의 주소만 바꾸면 동작합니다.
+       예) const API_BASE = 'https://wwhalepd-ai-check.<계정>.workers.dev';
+     ===================================================================== */
+  const API_BASE = 'https://wwhale-ai-check.korea239.workers.dev';
+
+  const API_CONFIGURED = !/REPLACE-WITH/i.test(API_BASE) && /^https:\/\//i.test(API_BASE);
+  const API_ROOT = String(API_BASE || '').replace(/\/+$/, '');
+
+  const $ = function(id){ return document.getElementById(id); };
+  const esc = function(s){ return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  const safeUrl = function(u){ return /^https?:\/\//i.test(String(u || '')) ? String(u) : ''; };
+  const wait = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
+  const go = function(el){ window.scrollTo(0, el.getBoundingClientRect().top + window.pageYOffset - 84); };
+
+  // 홈페이지 입력칸(work/ai-check-b/site/index.html)의 DEPT와 같은 값이어야 합니다.
+  var DEPT = { '치과':['임플란트','치과'], '피부과':['리프팅','피부과'], '성형외과':['눈 성형','성형외과'], '한의원':['허리 통증 치료','한의원'], '정형외과':['무릎 통증 치료','정형외과'], '안과':['백내장 수술','안과'], '그 외':['진료','병원'] };
+  // 서비스 안내 문구 (측정값이 아닌 고정 안내)
+  var FIXES = [
+    ['전문가 세팅으로 바로잡기', 'AI가 읽는 병원 정보(병원명·진료시간·의료진·장비)를 채널마다 같은 내용으로 맞춥니다.'],
+    ['콘텐츠 양에서 앞서기', '환자 질문에 답하는 콘텐츠를 월 60편 규모로 쌓습니다.'],
+    ['멈추지 않고 이어가기', '매달 새 콘텐츠와 바뀐 정보를 반영해 자리를 지킵니다.']
+  ];
+
+  var cur = null, running = false;
+  var josa = function(w){ var c = w.charCodeAt(w.length - 1) - 44032; return (c < 0 || c > 11171) ? '은(는)' : (c % 28 ? '은' : '는'); };
+
+  $('fDept').innerHTML = Object.keys(DEPT).map(function(d){ return '<option>' + esc(d) + '</option>'; }).join('');
+
+  var near = function(a){ return a.trim().split(/\s+/).pop(); };
+  function preview(){
+    var d = DEPT[$('fDept').value], t = d[0], k = d[1], a = $('fArea').value.trim() || '우리 동네', n = near(a);
+    $('pq0').textContent = (a === '우리 동네' ? a : n) + ' 근처 ' + t + ' 잘하는 ' + k + ' 추천해 줘';
+    $('pq1').textContent = a + '에 저녁에도 진료하는 ' + k + ' 있어?';
+  }
+  $('fArea').addEventListener('input', preview);
+  $('fDept').addEventListener('change', preview);
+
+  function fail(el, m){ el.textContent = m || ''; el.hidden = !m; }
+  function view(v){
+    $('vStart').hidden = (v !== 'vStart');
+    $('vPre').hidden = (v !== 'vStart');
+    $('check').hidden = (v === 'vStart');
+    $('vRun').hidden = (v !== 'vRun');
+    $('vRes').hidden = (v !== 'vRes');
+  }
+  function rest(on){
+    ['vHow','vWhy','vLock','vCta'].forEach(function(id){ $(id).hidden = !on; });
+    $('vRep').hidden = true;
+    $('lead').hidden = false;
+    $('sent').hidden = true;
+  }
+
+  function apiError(message, code, status){ var e = new Error(message || 'error'); e.code = code || 'error'; e.status = status || 0; return e; }
+  async function apiPost(path, body){
+    if(!API_CONFIGURED) throw apiError('not configured', 'not_configured');
+    var r;
+    try { r = await fetch(API_ROOT + path, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(body) }); }
+    catch(_){ throw apiError('network', 'network'); }
+    var data = null;
+    try { data = await r.json(); } catch(_){}
+    if(!r.ok){ throw apiError((data && data.message) || ('HTTP ' + r.status), (data && data.error) || ('http_' + r.status), r.status); }
+    return data;
+  }
+  async function apiGet(path){
+    if(!API_CONFIGURED) throw apiError('not configured', 'not_configured');
+    var r;
+    try { r = await fetch(API_ROOT + path, { method:'GET' }); }
+    catch(_){ throw apiError('network', 'network'); }
+    var data = null;
+    try { data = await r.json(); } catch(_){}
+    if(!r.ok){ throw apiError((data && data.message) || ('HTTP ' + r.status), (data && data.error) || ('http_' + r.status), r.status); }
+    return data;
+  }
+  function errText(e){
+    var c = e && e.code;
+    if(c === 'rate_limited' || c === 'quota_exceeded') return e.message || '오늘 확인할 수 있는 횟수를 모두 사용했습니다. 내일 다시 이용해 주세요.';
+    if(c === 'not_configured') return '진단 서버에 아직 연결되지 않았습니다. 잠시 뒤 다시 시도해 주세요.';
+    if(c === 'network') return '진단 서버에 연결하지 못했습니다. 인터넷 연결을 확인하고 잠시 뒤 다시 눌러 주세요.';
+    if(c === 'upstream_failed') return e.message || '지금은 AI 답변을 받아오지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
+    return (e && e.message) || '지금은 확인하지 못했습니다. 잠시 뒤 다시 눌러 주세요.';
+  }
+
+  /* ---------- 진단 시작 (입력칸 → API → 결과) ---------- */
+  $('ask').addEventListener('submit', function(e){
+    e.preventDefault();
+    if(running) return;
+    var p = { name: $('fName').value.trim(), area: $('fArea').value.trim(), dept: $('fDept').value };
+    var bad = !p.name ? ['fName', '병원 이름을 넣어 주세요.'] : !p.area ? ['fArea', '지역을 넣어 주세요. 예: 서울 강남구 역삼동'] : null;
+    fail($('askErr'), bad ? bad[1] : '');
+    if(bad){ $(bad[0]).focus(); return; }
+    if(!DEPT[p.dept]){ fail($('askErr'), '진료과를 다시 선택해 주세요.'); return; }
+    startDiagnose(p);
+  });
+
+  function stepState(li, i, done){
+    var item = li[i]; if(!item) return;
+    item.className = done ? 'ok' : '';
+    item.lastElementChild.textContent = done ? '완료' : '진행 중…';
+  }
+
+  async function startDiagnose(p){
+    running = true;
+    fail($('askErr'), '');
+    view('vRun'); rest(false);
+    $('runT').textContent = p.area + ' 환자처럼 AI에게 묻고 있습니다';
+    var L = ['환자 질문 만들기', 'ChatGPT에게 9번 묻기', 'Gemini에게 9번 묻기', '답변에서 병원 이름 세기'];
+    $('runL').innerHTML = L.map(function(t){ return '<li><span>' + esc(t) + '</span><em></em></li>'; }).join('');
+    var li = $('runL').children;
+    stepState(li, 0, true);
+    stepState(li, 1, false); stepState(li, 2, false); stepState(li, 3, false);
+    $('runBar').style.width = '25%';
+    window.scrollTo(0, $('check').getBoundingClientRect().top + window.pageYOffset - 84);
+    var t0 = Date.now();
+    var timer = setInterval(function(){
+      var s = Math.floor((Date.now() - t0) / 1000);
+      if(li[1] && li[1].className !== 'ok') li[1].lastElementChild.textContent = '진행 중… ' + s + '초';
+    }, 1000);
+    try{
+      var data = await apiPost('/api/diagnose', p);
+      clearInterval(timer);
+      stepState(li, 1, true); stepState(li, 2, true); stepState(li, 3, true);
+      $('runBar').style.width = '100%';
+      await wait(250);
+      cur = data;
+      show();
+    }catch(err){
+      clearInterval(timer);
+      view('vStart'); rest(false);
+      fail($('askErr'), errText(err));
+      go($('ask'));
+    }finally{
+      running = false;
+    }
+  }
+
+  function fmtDate(iso){
+    var d = iso ? new Date(iso) : new Date();
+    if(isNaN(d.getTime())) d = new Date();
+    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + d.getHours() + '시 ' + String(d.getMinutes()).padStart(2, '0') + '분';
+  }
+
+  function show(){
+    var c = cur;
+    var ais = c.ais || [];
+    var n = ais.reduce(function(s, a){ return s + (a.asks || 0); }, 0);
+    var h = ais.reduce(function(s, a){ return s + (a.hits || 0); }, 0);
+    var rivals = c.rivals || [];
+    var top = rivals[0];
+
+    $('resT').innerHTML = esc(n) + '번 물었더니, ' + esc(c.name) + josa(c.name) + ' <span class="hl">' + esc(h) + '번</span> 나왔습니다';
+    $('resS').textContent = top ? ('같은 질문에 ' + top.name + josa(top.name) + ' ' + top.hits + '번 나왔습니다.') : (h === 0 ? '이번 질문 답변에서는 우리 병원 이름이 나오지 않았습니다.' : '');
+
+    $('rows').innerHTML = ais.map(function(a){
+      if(!a.asks) return '<div class="row"><b>' + esc(a.name) + '</b><span>이번에는 측정하지 못했습니다</span><strong>0번</strong></div>';
+      var dots = '';
+      for(var i = 0; i < a.asks; i++) dots += '<i class="' + (i < a.hits ? 'on' : '') + '"></i>';
+      return '<div class="row"><b>' + esc(a.name) + '</b><div class="dots" aria-hidden="true">' + dots + '</div><strong>' + a.asks + '번 중 ' + a.hits + '번</strong></div>';
+    }).join('');
+
+    var bar = function(nm, v, me){
+      return '<div class="' + (me ? 'me' : '') + '"><p><span>' + esc(nm) + '</span><span>' + v + '번</span></p><div class="t"><i style="width:' + (n ? (v / n * 100) : 0) + '%"></i></div></div>';
+    };
+    $('cmp').innerHTML = rivals.slice(0, 3).map(function(r, i){ return bar((i + 1) + '위  ' + r.name, r.hits); }).join('') + bar(c.name, h, 1);
+
+    var an = (c.answers || []).filter(function(a){ return !a.error && a.text; });
+    var pick = an.filter(function(a){ return a.ai === 'ChatGPT'; })[0] || an[0];
+    if(pick){
+      $('saT').textContent = pick.ai + '가 실제로 한 답변';
+      $('saQ').textContent = (c.questions[pick.q] || {}).q || '';
+      $('saA').textContent = pick.text;
+      $('saSrc').innerHTML = (pick.sources || []).filter(function(s){ return safeUrl(s.url); }).map(function(s){ return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener nofollow">' + esc(s.title || s.url) + '</a>'; }).join(' · ');
+    } else {
+      $('saT').textContent = 'AI 답변';
+      $('saQ').textContent = '';
+      $('saA').textContent = '답변을 받아오지 못했습니다.';
+      $('saSrc').innerHTML = '';
+    }
+
+    $('stamp').textContent = fmtDate(c.at) + ' 기준입니다. AI 답변은 물을 때마다 달라질 수 있습니다.' + (c.cached ? ' (24시간 안에 같은 조건으로 확인한 결과를 다시 보여드립니다.)' : '');
+
+    var ok = ais.filter(function(a){ return a.asks > 0; });
+    var per = c.questions && c.questions[0] ? c.questions[0].asks.filter(Boolean)[0] : 0;
+    $('tot').textContent = (ok.length === ais.length && per && c.questions && ok.length * c.questions.length * per === n)
+      ? ('AI ' + ok.length + '곳에 질문 ' + c.questions.length + '개를 ' + per + '번씩, 모두 ' + n + '번 물었습니다')
+      : ('AI ' + ok.length + '곳에 모두 ' + n + '번 물었습니다');
+    $('asked').innerHTML = (c.questions || []).map(function(q){ return '<li>' + esc(q.q) + '</li>'; }).join('');
+
+    view('vRes'); rest(true);
+    $('resT').focus({ preventScroll: true });
+    window.scrollTo(0, $('check').getBoundingClientRect().top + window.pageYOffset - 84);
+  }
+
+  $('again').addEventListener('click', function(){ view('vStart'); rest(false); go($('ask')); $('fName').focus({ preventScroll: true }); });
+  $('more').addEventListener('click', function(){ go($('vLock').hidden ? $('vRep') : $('vLock')); });
+
+  /* ---------- 상세 진단표 신청 ---------- */
+  $('lead').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var tel = $('lTel').value.replace(/\D/g, '');
+    var bad = !$('lName').value.trim() ? ['lName', '성함을 넣어 주세요.']
+            : !/^01\d{8,9}$/.test(tel) ? ['lTel', '휴대폰 번호를 다시 확인해 주세요.']
+            : !$('lOk').checked ? ['lOk', '개인정보 수집·이용에 동의해 주세요.'] : null;
+    fail($('leadErr'), bad ? bad[1] : '');
+    if(bad){ $(bad[0]).focus(); return; }
+    if(!cur || !cur.id){ fail($('leadErr'), '진단 결과가 없습니다. 다시 진단해 주세요.'); return; }
+    var btn = $('lead').querySelector('button[type="submit"]');
+    btn.disabled = true;
+    try{
+      var res = await apiPost('/api/lead', { id: cur.id, person: $('lName').value.trim(), phone: tel, site: $('lSite').value.trim(), call: $('lCall').checked, agree: true });
+      var pretty = tel.replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3');
+      $('sentT').textContent = '신청이 접수되었습니다';
+      $('sentP').textContent = $('lName').value.trim() + ' 원장님, 확인한 뒤 ' + pretty + ' 번호로 진단표 링크를 문자로 보내드리겠습니다.';
+      $('sentLink').href = res.reportUrl || (location.origin + location.pathname + '#r=' + res.key);
+      $('lead').hidden = true; $('sent').hidden = false;
+      $('sentT').focus({ preventScroll: true }); go($('sent'));
+    }catch(err){
+      fail($('leadErr'), errText(err));
+      btn.disabled = false;
+    }
+  });
+
+  /* ---------- 상세 진단표 ---------- */
+  function report(){
+    var c = cur;
+    var ais = c.ais || [];
+    var h = ais.reduce(function(s, a){ return s + (a.hits || 0); }, 0);
+    var all = (c.rivals || []).concat([{ name: c.name, hits: h, me: 1 }]).sort(function(a, b){ return b.hits - a.hits; });
+    var m = Math.max.apply(null, [1].concat(all.map(function(r){ return r.hits; })));
+
+    $('repT').textContent = c.name + ' 상세 진단표';
+    $('qs').innerHTML = (c.questions || []).map(function(q){
+      return '<tr><td>' + esc(q.q) + '</td>' + q.hits.map(function(v, i){
+        return '<td class="n ' + (v ? 'hit' : '') + '">' + (q.asks[i] ? (v + ' / ' + q.asks[i]) : '측정 못 함') + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+
+    var ans = (c.answers || []).filter(function(a){ return !a.error && a.text; });
+    $('ans').innerHTML = ans.map(function(a, i){
+      var src = (a.sources || []).filter(function(s){ return safeUrl(s.url); }).map(function(s){ return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener nofollow">' + esc(s.title || s.url) + '</a>'; }).join(' · ');
+      return '<details' + (i ? '' : ' open') + '><summary>' + esc(a.ai) + ': “' + esc((c.questions[a.q] || {}).q || '') + '” (' + (a.rep + 1) + '번째 답변)</summary><p>' + esc(a.text) + '</p>' + (src ? '<div class="src">출처: ' + src + '</div>' : '') + '</details>';
+    }).join('') || '<p class="note">받아온 답변이 없습니다.</p>';
+
+    $('rank').innerHTML = all.map(function(r){
+      return '<div class="' + (r.me ? 'me' : '') + '"><span>' + esc(r.name) + '</span><i style="width:' + (r.hits / m * 100) + '%"></i><span>' + r.hits + '번</span></div>';
+    }).join('');
+
+    var ms = c.measured || {};
+    var rows = [
+      ['실제로 검색을 거친 답변', (ms.searchedAnswers || 0) + ' / ' + (ms.answersOk || 0)],
+      ['받아온 답변 (전체 18번 중)', (ms.answersOk || 0) + ' / ' + (ms.answersTotal || 18)],
+      ['AI 답변이 인용한 출처 (중복 제거)', (ms.sourcesTotal || 0) + '곳'],
+      ['그중 우리 병원이 언급된 출처', (ms.ownSources || 0) + '곳'],
+      ['우리 병원 이름이 나온 답변', h + ' / ' + ais.reduce(function(s, a){ return s + (a.asks || 0); }, 0)]
+    ];
+    $('why').innerHTML = rows.map(function(r){ return '<tr><td>' + esc(r[0]) + '</td><td class="n" style="white-space:normal">' + esc(r[1]) + '</td></tr>'; }).join('');
+    $('fix').innerHTML = FIXES.map(function(r){ return '<li><h3>' + esc(r[0]) + '</h3><p>' + esc(r[1]) + '</p></li>'; }).join('');
+
+    $('vLock').hidden = true; $('vRep').hidden = false;
+    $('repT').focus({ preventScroll: true }); go($('vRep'));
+  }
+
+  /* ---------- 초기화 ---------- */
+  preview();
+  view('vStart');
+
+  // 1) 홈페이지 입력칸에서 넘어온 값이 있으면 바로 진단을 시작합니다.
+  var from = null;
+  try { from = JSON.parse(sessionStorage.getItem('whaleCheck')); sessionStorage.removeItem('whaleCheck'); } catch(_){}
+  if(from && from.name && from.area && DEPT[from.dept]){
+    $('fName').value = from.name; $('fArea').value = from.area; $('fDept').value = from.dept;
+    preview();
+    startDiagnose({ name: from.name, area: from.area, dept: from.dept });
+  }
+
+  // 2) 문자로 받은 링크(/ai-check.html#r=고유번호)로 들어오면 상세 진단표를 바로 엽니다.
+  var keyMatch = location.hash.match(/^#r=([A-Za-z0-9_-]{10,32})$/);
+  if(keyMatch){
+    apiGet('/api/report/' + keyMatch[1]).then(function(c){
+      cur = c; show(); report();
+    }).catch(function(err){
+      view('vStart');
+      fail($('askErr'), (err && err.code === 'report_not_found') ? '진단표를 찾지 못했습니다. 카카오톡이나 전화로 말씀해 주세요.' : errText(err));
+    });
+  }
+})();
+</script>
+</body>
+</html>
